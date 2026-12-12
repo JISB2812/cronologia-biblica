@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cronología bíblica RVR1960</title>
 <meta name="claude:search" content="Cronología interactiva con fichas de más de 160 personajes bíblicos (historia, por qué se les recuerda y versículos más conocidos), edades registradas y los patriarcas bíblicos de Adán a José según Génesis 5 y 11 (Reina-Valera 1960), con barras de vida, comparador de años compartidos y datos verificados. Incluye fichas de personajes del Antiguo y Nuevo Testamento con referencias, y los 66 libros de la Biblia con capítulos, autor tradicional y resumen. Parecido a una línea de tiempo genealógica o un atlas bíblico.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,12 +21,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source San
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0 0 .4em}
 h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
 .w{max-width:1240px;margin:0 auto;padding:0 18px}
-section{padding:56px 0}
+section{padding:28px 0}
 p{max-width:70ch}
 .mut{color:var(--mut)}.small{font-size:14px}
 button,select,input{font:inherit;font-size:16px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -39,22 +39,55 @@ header p{color:#cfe3e1;margin:0}
 .hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
 .hs div{border-top:3px solid var(--acc);padding-top:8px;font-size:14.5px;color:#cfe3e1}
 .hs b{display:block;font-family:Fraunces,serif;font-size:clamp(30px,4.5vw,44px);color:#fff;line-height:1.05}
-nav{position:sticky;top:0;z-index:5;background:var(--deep);border-top:1px solid #ffffff22}
-nav .w{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
-nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
-nav a:hover{background:#ffffff1a}
-@media(max-width:900px){nav{position:static}}
 </style>
-<header>
+<header data-view="inicio">
   <div class="w">
     <h1>De Adán a José: 2.309 años que se tocan unos a otros</h1>
-    <p>Cifras tomadas de Génesis 5, 11, 25, 35, 47 y 50 (Reina-Valera 1960). Toca una barra para ver su ficha o mueve el control del año para viajar en el tiempo.</p>
+    <p>Cifras tomadas de Génesis 5, 11, 25, 35, 47 y 50 (Reina-Valera 1960). Explora quién vivió cuándo, 167 personajes y los 66 libros, todo comprobado con los versículos.</p>
     <div class="hs"><div><b>969</b>años vivió Matusalén, el más longevo</div><div><b>1656</b>año del diluvio contando desde Adán</div><div><b>56</b>años coincidieron Adán y Lamec, el padre de Noé</div><div><b id="hsChain">4</b>vidas bastan para enlazar a Adán con José</div></div>
   </div>
 </header>
-<nav><div class="w">
-  <a href="#cronologia">Cronología</a><a href="#comparar">Comparar</a><a href="#datos">Datos verificados</a><a href="#edades">Edades</a><a href="#records">Récords</a><a href="#quiz">Quiz</a><a href="#eras">Eras</a><a href="#personajes">Personajes</a><a href="#libros">66 libros</a><a href="#notas">Notas</a>
-</div></nav>
+<style>
+.home{padding:24px 0 8px}
+.srch{position:relative;margin-bottom:18px}
+.srch input{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);padding:0 16px;background:var(--bg);color:var(--ink)}
+.srch input:focus{border-color:var(--acc);outline:0}
+#sres{display:grid;gap:6px;margin-top:8px}
+#sres button{text-align:left;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;cursor:pointer}
+#sres small{color:var(--mut);display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.tile{display:block;text-decoration:none;color:#fff;border-radius:16px;padding:16px;min-height:120px;position:relative;overflow:hidden}
+.tile b{display:block;font-family:Fraunces,serif;font-size:22px;line-height:1.1}
+.tile span{font-size:14px;opacity:.92}
+.tile svg{position:absolute;right:-6px;bottom:-6px;width:64px;height:64px;opacity:.35}
+.home h2{font-size:24px;margin:22px 0 10px}
+</style>
+<section class="home" data-view="inicio"><div class="w">
+  <div class="srch"><input id="gs" type="search" placeholder="Busca un personaje o un libro…" aria-label="Buscar personaje o libro"><div id="sres"></div></div>
+  <h2>¿Qué quieres explorar?</h2>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<style>
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+[data-view]{display:none}[data-view].on{display:block}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;color:var(--mut);text-decoration:none;font-size:12.5px;font-weight:600;min-height:58px}
+.tabbar a svg{width:24px;height:24px}
+.tabbar a.on{color:var(--acc)}
+@media(min-width:900px){.tabbar{max-width:640px;margin:0 auto 14px;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #0002}}
+.topbar{position:sticky;top:0;z-index:6;background:var(--deep);color:#fff}
+.topbar .w{display:flex;align-items:center;gap:10px;min-height:56px}
+.topbar h1{font-size:22px;margin:0}
+.topbar p{margin:0;color:#cfe3e1;font-size:14px}
+.subs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px}
+.subs a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+.subw{position:sticky;top:56px;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.subw .subs{padding:8px 0}
+.subs a.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+</style>
+<div class="topbar" id="topbar" hidden><div class="w"><div><h1 id="tbt"></h1><p id="tbs"></p></div></div></div>
+<div data-view="descubre" class="subw"><div class="w"><nav class="subs" id="subs"><a href="#descubre-datos" data-s="datos">Datos curiosos</a><a href="#descubre-edades" data-s="edades">Edades</a><a href="#descubre-eras" data-s="eras">Etapas</a><a href="#descubre-records" data-s="records">Récords</a><a href="#descubre-quiz" data-s="quiz">Quiz</a><a href="#descubre-notas" data-s="notas">Cómo se verificó</a></nav></div></div>
+<nav class="tabbar" aria-label="Secciones"><a href="#inicio" data-t="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H5v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inicio</span></a><a href="#cronologia" data-t="cronologia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M6 12h12M8 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cronología</span></a><a href="#personajes" data-t="personajes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Personajes</span></a><a href="#libros" data-t="libros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Libros</span></a><a href="#descubre" data-t="descubre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6 6.5.5-5 4 1.5 6.5L12 16l-5.5 4 1.5-6.5-5-4 6.5-.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Descubre</span></a></nav>
 
 <style>
 #cronologia{padding-top:28px}
@@ -81,7 +114,7 @@ nav a:hover{background:#ffffff1a}
 .chip{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 9px;margin:2px;font-size:13.5px}
 :root{--lab:108px}@media(max-width:600px){:root{--lab:84px}.row .n{font-size:13px}.bar{font-size:11px}}
 </style>
-<section id="cronologia"><div class="w">
+<section id="cronologia" data-view="cronologia"><div class="w">
   <div class="ctl">
     <span class="mut small">Nacimiento de Abram:</span>
     <div class="seg" role="group" aria-label="Año de nacimiento de Abram">
@@ -125,7 +158,7 @@ nav a:hover{background:#ffffff1a}
 .mini div{position:absolute;height:20px;border-radius:4px}
 @media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="comparar"><div class="w">
+<section id="comparar" data-view="cronologia"><div class="w">
   <h2>¿Cuántos años compartieron?</h2>
   <p class="mut">Elige dos personas. El cálculo usa las mismas cifras del gráfico.</p>
   <div class="cmp">
@@ -143,7 +176,7 @@ nav a:hover{background:#ffffff1a}
 .fact .ref{font-size:13.5px;color:var(--mut);margin-top:6px}
 .warn{border-left:4px solid var(--acc);background:var(--card);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:20px}
 </style>
-<section id="datos"><div class="w">
+<section id="datos" data-view="descubre" data-sub="datos"><div class="w">
   <h2>Lo que el texto permite afirmar</h2>
   <p class="mut">Cada cifra se calcula en vivo con los datos del gráfico.</p>
   <div class="facts" id="facts"></div>
@@ -165,7 +198,7 @@ nav a:hover{background:#ffffff1a}
 .ag small{color:var(--mut)}
 .agh{margin:22px 0 6px;font-weight:700}
 </style>
-<section id="edades"><div class="w">
+<section id="edades" data-view="descubre" data-sub="edades"><div class="w">
   <h2>Todas las edades que da la Biblia</h2>
   <p class="mut">Edad al morir de cada persona cuya vida completa registra el texto. Las dos primeras listas van por generación: fíjate cómo la vida se acorta tras el diluvio. En los reyes se suma la edad al empezar a reinar y los años de reinado.</p>
   <div id="ages"></div>
@@ -178,7 +211,7 @@ nav a:hover{background:#ffffff1a}
 .era h3{margin:0}
 .era .d{color:var(--acc);font-weight:700;font-size:14px}
 </style>
-<section id="eras"><div class="w">
+<section id="eras" data-view="descubre" data-sub="eras"><div class="w">
   <h2>La historia completa en 12 etapas</h2>
   <p class="mut small">Fechas a.C./d.C. aproximadas según la cronología conservadora más usada (basada en 1 Reyes 6:1). Los eruditos discrepan, sobre todo antes de David.</p>
   <div id="eraList"></div>
@@ -197,7 +230,7 @@ nav a:hover{background:#ffffff1a}
 .pc .r{font-size:13.5px;font-weight:600;color:var(--acc)}
 .count{color:var(--mut);font-size:14px}
 </style>
-<section id="personajes"><div class="w">
+<section id="personajes" data-view="personajes"><div class="w">
   <h2>Personajes de Génesis a Hechos</h2><p class="mut">Toca un personaje para leer su historia, por qué se le recuerda y sus versículos más conocidos.</p>
   <div class="bar2">
     <input id="q" type="search" placeholder="Buscar por nombre o tema (p. ej. profeta, rey, Pablo)" aria-label="Buscar personaje">
@@ -224,7 +257,7 @@ nav a:hover{background:#ffffff1a}
 .bk .cb{height:5px;background:#ffffff1f;border-radius:3px;margin-top:10px}
 .bk .cb i{display:block;height:5px;border-radius:3px;background:var(--c)}
 </style>
-<section id="libros"><div class="w">
+<section id="libros" data-view="libros"><div class="w">
   <h2>Los 66 libros</h2>
   <p class="mut">Orden y nombres de la Reina-Valera 1960. Autor según la tradición; la barra muestra el número de capítulos frente a Salmos (150).</p>
   <div class="sum" id="bsum"></div>
@@ -245,7 +278,7 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
 .rc .k{font-size:13.5px;color:#cfe3e1}.rc b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1;margin:4px 0}
 .rc .r{font-size:13.5px;color:var(--acc);font-weight:700;margin-top:6px}
 </style>
-<section id="records"><div class="w">
+<section id="records" data-view="descubre" data-sub="records"><div class="w">
   <h2>Récords de la Biblia</h2>
   <p class="mut">Datos llamativos con su versículo para comprobarlos.</p>
   <div class="rgrid" id="rgrid"></div>
@@ -260,12 +293,12 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid 
 .qf{margin-top:12px;min-height:48px}.qb{display:flex;gap:10px;align-items:center;margin-top:10px}
 .qb button{min-height:44px;border-radius:10px;border:0;background:var(--deep);color:#fff;padding:0 16px;cursor:pointer}
 </style>
-<section id="quiz"><div class="w">
+<section id="quiz" data-view="descubre" data-sub="quiz"><div class="w">
   <h2>Pon a prueba lo que aprendiste</h2>
   <div class="qz" id="qz"></div>
 </div></section>
 
-<section id="notas"><div class="w">
+<section id="notas" data-view="descubre" data-sub="notas"><div class="w">
   <h2>Cómo se verificó</h2>
   <ol>
     <li><b>Antediluvianos (Gn 5):</b> la edad al engendrar y la edad total de cada uno se toman del capítulo; la de Noé, de Gn 5:32, 7:6 y 9:29. El año de nacimiento resulta de sumar las edades de los padres.</li>
@@ -692,6 +725,30 @@ function qRender(){
 }
 qz.onclick=e=>{const b=e.target.closest(".qo button");if(b&&!qa){qa=true;const q=QZ[qi],k=+b.dataset.k;qz.querySelectorAll(".qo button").forEach((x,j)=>{if(j===q[2])x.classList.add("ok");else if(j===k)x.classList.add("no")});if(k===q[2])qs++;document.getElementById("qf").innerHTML=`<b>${k===q[2]?"¡Correcto!":"No exactamente."}</b> ${q[3]}<div class="qb"><button id="qn">${qi<QZ.length-1?"Siguiente":"Ver resultado"}</button></div>`;document.getElementById("qn").onclick=()=>{qi++;qRender()}}};
 qRender();
+
+/* Navegación */
+const VIEWS={inicio:["",""],cronologia:["Cronología","Adán a José · mueve el año y toca las barras"],personajes:["Personajes","167 fichas con historia y versículos"],libros:["Los 66 libros","Capítulos, autor y resumen"],descubre:["Descubre","Datos, edades, récords y quiz"]};
+const TILES=[["cronologia","Viaje en el tiempo","Quién estaba vivo en cada año","#0f3d3e","M4 6h10M6 12h12M8 18h10"],["personajes","167 personajes","Su historia y sus versículos","#c4462f","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"],["libros","66 libros","1.189 capítulos resumidos","#3b6fb6","M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"],["descubre-records","Récords","Lo más largo, corto y extremo","#b38b16","M12 3l2.5 6 6.5.5-5 4 1.5 6.5L12 16l-5.5 4 1.5-6.5-5-4 6.5-.5z"],["descubre-quiz","Quiz","10 preguntas para probarte","#7c5cd6","M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V15M12 19h.01"],["descubre-edades","Edades","Todas las que da la Biblia","#2e7a4f","M4 20V10M10 20V4M16 20v-7M22 20H2"],["descubre-datos","Datos curiosos","Cadena de vidas y coincidencias","#c47a1e","M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"],["descubre-eras","Etapas","La historia en 12 pasos","#5a4a8f","M3 12h18M7 8v8M12 6v12M17 9v6"]];
+document.getElementById("tiles").innerHTML=TILES.map(t=>`<a class="tile" href="#${t[0]}" style="background:${t[3]}"><b>${t[1]}</b><span>${t[2]}</span><svg viewBox="0 0 24 24"><path d="${t[4]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
+function route(){
+ let hs=location.hash.slice(1)||"inicio",v=hs,sub="";
+ if(hs.startsWith("descubre")){v="descubre";sub=hs.split("-")[1]||"datos"}
+ if(!VIEWS[v]){const el=document.getElementById(hs);v=el&&el.dataset.view?el.dataset.view:"inicio";if(v==="descubre")sub=hs}
+ document.querySelectorAll("[data-view]").forEach(e=>e.classList.toggle("on",e.dataset.view===v&&(!e.dataset.sub||e.dataset.sub===sub)));
+ document.querySelectorAll(".tabbar a").forEach(a=>a.classList.toggle("on",a.dataset.t===v));
+ document.querySelectorAll("#subs a").forEach(a=>a.classList.toggle("on",a.dataset.s===sub));
+ const tb=document.getElementById("topbar");tb.hidden=v==="inicio";
+ document.getElementById("tbt").textContent=VIEWS[v][0];document.getElementById("tbs").textContent=VIEWS[v][1];
+ window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+/* Búsqueda global */
+const gs=document.getElementById("gs"),sres=document.getElementById("sres");
+gs.oninput=()=>{const t=norm(gs.value.trim());if(t.length<2){sres.innerHTML="";return}
+ const P=PJ.map((p,i)=>[p,i]).filter(([p])=>norm(p[0]).includes(t)).slice(0,6).map(([p,i])=>`<button data-p="${i}"><b>${p[0]}</b><small>Personaje · ${ERAS[p[1]][2]}</small></button>`);
+ const L=B.map((b,i)=>[b,i]).filter(([b])=>norm(b[0]).includes(t)).slice(0,4).map(([b,i])=>`<button data-b="${i}"><b>${b[0]}</b><small>Libro · ${b[1]} capítulos · ${b[4]}</small></button>`);
+ sres.innerHTML=[...P,...L].join('')||'<p class="mut small">Sin resultados.</p>'};
+sres.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.p)openP(+b.dataset.p);else{bf=B[+b.dataset.b][2];tabs();books();location.hash="libros"}};
 
 /* Edades: [nombre, edad, cálculo, referencia, grupo] */
 const AG=[
