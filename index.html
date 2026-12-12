@@ -231,13 +231,57 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .count{color:var(--mut);font-size:14px}
 </style>
 <section id="personajes" data-view="personajes"><div class="w">
-  <h2>Personajes de Génesis a Hechos</h2><p class="mut">Toca un personaje para leer su historia, por qué se le recuerda y sus versículos más conocidos.</p>
-  <div class="bar2">
-    <input id="q" type="search" placeholder="Buscar por nombre o tema (p. ej. profeta, rey, Pablo)" aria-label="Buscar personaje">
-    <select id="fe" aria-label="Filtrar por etapa"></select>
-    <span class="count" id="pcount"></span>
+  <style>
+  .seg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);padding:4px;border-radius:12px;margin-bottom:14px}
+  .seg2 button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+  .seg2 button[aria-pressed=true]{background:var(--deep);color:#fff}
+  .vt{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+  .vt button{min-height:40px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);padding:0 12px;cursor:pointer;font-size:14.5px}
+  .vt button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+  .plist{display:grid;gap:4px}
+  .pl{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:var(--card);border:0;border-radius:10px;padding:10px 12px;min-height:52px;color:var(--ink);cursor:pointer;font:inherit}
+  .pl i{width:10px;height:10px;border-radius:50%}
+  .pl small{display:block;color:var(--mut);font-size:13px}
+  .pl b{font-size:16px}.pl em{font-style:normal;color:var(--acc)}
+  .pc .st,.pl em{color:var(--acc)}
+  .rchip{display:inline-flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;margin:3px;cursor:pointer;font:inherit;font-size:14.5px;font-weight:600;min-height:40px;justify-content:center}
+  .rchip:hover{border-color:var(--acc)}.rchip small{font-weight:400;color:var(--mut);font-size:12px}
+  .tree{background:var(--card);border-radius:12px;padding:10px;margin-bottom:8px}
+  .trow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:center}
+  .tl{font-size:12.5px;color:var(--mut);font-weight:700}
+  .tline{width:2px;height:12px;background:var(--line);margin-left:calc(72px + 30px)}
+  .rme{display:inline-block;background:var(--deep);color:#fff;border-radius:10px;padding:8px 12px;margin:3px;font-weight:700}
+  .tamp{color:var(--mut);margin:0 2px}
+  .rgrp{margin-top:8px}.rl{list-style:none;padding:0;margin:4px 0 0}.rl li{padding:4px 0;border-bottom:1px solid var(--line);font-size:14.5px}.rl em{font-style:normal;color:var(--mut);font-size:12.5px;margin-left:4px}
+  .star{margin-top:12px;min-height:40px;border-radius:99px;border:1px solid #fff9;background:transparent;color:#fff;padding:0 14px;cursor:pointer;font:inherit;font-weight:600}
+  .star.on{background:#fff;color:#13201f}
+  .path{display:flex;flex-wrap:wrap;align-items:center;gap:2px;background:var(--card);border-radius:12px;padding:8px;margin:8px 0}
+  .plab{font-size:13.5px;color:var(--acc);font-weight:700;padding:0 4px}.plab::after{content:" →"}
+  .cbox{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end;margin-bottom:10px}
+  .cbox select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+  .cbox button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;cursor:pointer}
+  .selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .selbar button{min-height:44px;border-radius:10px;border:0;background:var(--deep);color:#fff;padding:0 14px;cursor:pointer}
+  .selbar button+button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .selc{background:var(--card);border-radius:12px;padding:14px;margin:8px 0}.selc h4{margin:0 0 6px;font-family:Fraunces,serif;font-size:20px}.selc h4 small{font-family:"Source Sans 3",sans-serif;font-size:13px;color:var(--mut);font-weight:400}.selc p{margin:4px 0}.why2{font-weight:600}
+  #psel h3,#pcon h3{margin-top:16px}
+  </style>
+  <div class="seg2" id="ptabs"><button data-p="exp" aria-pressed="true">Explorar</button><button data-p="sel" aria-pressed="false">Mi selección (<span id="selN">0</span>)</button><button data-p="con" aria-pressed="false">Conexiones</button></div>
+  <div id="pexp">
+    <div class="bar2">
+      <input id="q" type="search" placeholder="Buscar por nombre o tema (p. ej. profeta, rey, Pablo)" aria-label="Buscar personaje">
+      <select id="fe" aria-label="Filtrar por etapa"></select>
+      <span class="count" id="pcount"></span>
+    </div>
+    <div class="vt" id="pview"><button data-m="cards" aria-pressed="true">Tarjetas</button><button data-m="list" aria-pressed="false">Lista</button><button data-s="bib" aria-pressed="true">Orden bíblico</button><button data-s="az" aria-pressed="false">A–Z</button></div>
+    <div id="pgrid"></div>
   </div>
-  <div class="pgrid" id="pgrid"></div>
+  <div id="psel" hidden><p class="mut">Tus personajes favoritos, sus historias juntas y cómo se relacionan entre sí. Se guardan en este dispositivo.</p><div id="pselList"></div></div>
+  <div id="pcon" hidden>
+    <p class="mut">Elige dos personajes y descubre la cadena de parentescos y relaciones que los une, con su versículo.</p>
+    <div class="cbox"><label>Desde<select id="ca"></select></label><button id="cswap" aria-label="Intercambiar">⇄</button><label>Hasta<select id="cb"></select></label></div>
+    <div id="cres"></div>
+  </div>
 </div></section>
 
 <style>
@@ -540,7 +584,7 @@ const PJ=[
  ["Eliseo",7,"flame","Labrador llamado por Elías mientras araba. Pidió una doble porción de su espíritu y la recibió. Dividió el Jordán, multiplicó el aceite de una viuda, resucitó al hijo de la sunamita y sanó al sirio Naamán de lepra.","Profeta de los milagros, sucesor de Elías.",[["2 R 2:9","Una doble porción de tu espíritu"],["2 R 4:34-35","Resucita al hijo de la sunamita"],["2 R 5:14","Naamán se zambulle siete veces"],["2 R 6:16-17","Más son los que están con nosotros"]],""],
  ["Naamán",7,"sword","General del ejército de Siria, leproso. Una niña israelita cautiva lo envió al profeta Eliseo, quien le mandó lavarse siete veces en el Jordán. Primero se enojó; luego obedeció y quedó limpio.","Sanado al humillarse y obedecer.",[["2 R 5:3","La niña cautiva"],["2 R 5:14","Su carne se volvió como la de un niño"],["Lc 4:27","Ninguno fue limpiado, sino Naamán el sirio"]],""],
  ["Jehú",7,"crown","Ungido por un discípulo de Eliseo para destruir la casa de Acab. Mató a Joram y a Jezabel y eliminó el culto a Baal en Israel, pero mantuvo los becerros de oro.","Famoso por conducir su carro con ímpetu.",[["2 R 9:20","El marchar del carro es como el de Jehú"],["2 R 10:28","Exterminó Jehú a Baal de Israel"]],""],
- ["Atalía",7,"crown","Hija de Acab y Jezabel, reina de Judá. Al morir su hijo mató a la descendencia real para reinar; el niño Joás fue escondido seis años en el templo y luego proclamado rey.","Única mujer que reinó sola en Judá.",[["2 R 11:1-3","Destruye toda la descendencia real"],["2 R 11:14","¡Traición, traición!"]],""],
+ ["Atalía",7,"crown","Hija de Acab y reina de Judá. Al morir su hijo mató a la descendencia real para reinar; el niño Joás fue escondido seis años en el templo y luego proclamado rey.","Única mujer que reinó sola en Judá.",[["2 R 11:1-3","Destruye toda la descendencia real"],["2 R 11:14","¡Traición, traición!"]],""],
  ["Joás (rey de Judá)",7,"crown","Escondido de niño por su tía Josaba y el sacerdote Joiada, fue coronado a los 7 años. Reparó el templo, pero tras la muerte de Joiada se apartó e hizo apedrear a Zacarías, hijo de Joiada.","Rey niño que empezó bien y terminó mal.",[["2 R 12:2","Hizo lo recto todo el tiempo que le dirigió Joiada"],["2 Cr 24:20-22","Apedrean a Zacarías"]],""],
  ["Uzías",7,"crown","Rey de Judá desde los 16 años, próspero mientras buscó a Dios. Enaltecido, quiso quemar incienso en el templo y fue herido de lepra hasta su muerte. En el año en que murió, Isaías vio al Señor.","Su orgullo lo apartó del templo.",[["2 Cr 26:5","En estos días en que buscó a Jehová, él le prosperó"],["2 Cr 26:16","Su corazón se enalteció"],["Is 6:1","En el año que murió el rey Uzías"]],""],
  ["Ezequías",7,"crown","Rey de Judá que destruyó los lugares altos y la serpiente de bronce. Cuando Senaquerib de Asiria sitió Jerusalén, oró y un ángel hirió a 185.000 asirios. Enfermo de muerte, oró y Dios le añadió 15 años.","Ningún rey de Judá confió en Dios como él.",[["2 R 18:5","En Jehová Dios de Israel puso su esperanza"],["2 R 19:35","El ángel de Jehová hirió a 185.000"],["2 R 20:5-6","Añadiré a tus días quince años"],["Is 38:1","Ordena tu casa"]],""],
@@ -627,27 +671,30 @@ fe.innerHTML='<option value="-1">Todas las etapas</option>'+ERAS.map((e,i)=>`<op
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 let LIST=[];
 function pj(){
- const t=norm(q.value),f=+fe.value;
+ const t=norm(q.value),f=+fe.value,S=SEL||[];
  LIST=PJ.map((p,i)=>i).filter(i=>{const p=PJ[i];return(f<0||p[1]===f)&&(!t||norm(p[0]+" "+p[3]+" "+p[4]+" "+ERAS[p[1]][2]).includes(t))});
+ if(psort==="az")LIST.sort((a,b)=>PJ[a][0].localeCompare(PJ[b][0],"es"));
  document.getElementById("pcount").textContent=`${LIST.length} de ${PJ.length}`;
- document.getElementById("pgrid").innerHTML=LIST.map(i=>{const p=PJ[i];return`<button class="pc" data-i="${i}">${IC[p[2]](ERAS[p[1]][1])}<span><h3>${p[0]}</h3><span class="e">${ERAS[p[1]][2]}</span><p>${p[4]}</p><span class="r">${p[5].length} versículo${p[5].length>1?'s':''} clave · Ver historia</span></span></button>`}).join('')||'<p class="mut">Sin resultados.</p>';
+ const g=document.getElementById("pgrid");g.className=pmode==="list"?"plist":"pgrid";
+ g.innerHTML=LIST.map(i=>{const p=PJ[i],on=S.includes(p[0]);return pmode==="list"?`<button class="pl" data-i="${i}"><i style="background:${ERAS[p[1]][1]}"></i><span><b>${p[0]}</b><small>${ERAS[p[1]][2]} · ${p[4]}</small></span><em>${on?'★':''}</em></button>`:`<button class="pc" data-i="${i}">${IC[p[2]](ERAS[p[1]][1])}<span><h3>${p[0]}${on?' <span class="st">★</span>':''}</h3><span class="e">${ERAS[p[1]][2]}</span><p>${p[4]}</p><span class="r">${p[5].length} versículo${p[5].length>1?'s':''} · ${(typeof GR!=="undefined"&&GR[p[0]]||[]).length} relaciones · Ver historia</span></span></button>`}).join('')||'<p class="mut">Sin resultados.</p>';
 }
+var pmode,psort;
 q.oninput=fe.onchange=pj;pj();
 const md=document.getElementById("md"),mb=document.getElementById("mbody");
 let cur=-1,lastFocus=null;
 function openP(i){
  cur=i;const p=PJ[i],c=ERAS[p[1]][1];
- mb.innerHTML=`<div class="mh" style="background:${c}">${IC[p[2]]("#ffffff33")}<div><div class="me">${ERAS[p[1]][2]} · ${ERAS[p[1]][3]}</div><h2 id="mt">${p[0]}</h2></div></div>
+ mb.innerHTML=`<div class="mh" style="background:${c}">${IC[p[2]]("#ffffff33")}<div><div class="me">${ERAS[p[1]][2]} · ${ERAS[p[1]][3]}</div><h2 id="mt">${p[0]}</h2>${starBtn(i)}</div></div>
  <div class="mc"><h4>Su historia</h4><p>${p[3]}</p>
  <h4>Por qué se le recuerda</h4><p class="why" style="border-color:${c}">${p[4]}</p>
  <h4>Versículos más conocidos</h4><ul class="vl">${p[5].map(v=>`<li><b style="color:${c}">${v[0]}</b><span>${v[1]}</span></li>`).join('')}</ul>
- ${p[6]?`<h4>Libro asociado</h4><p>${p[6]}</p>`:''}</div>`;
+ ${p[6]?`<h4>Libro asociado</h4><p>${p[6]}</p>`:''}${relHTML(i)}</div>`;
  const k=LIST.indexOf(i);document.getElementById("mprev").disabled=k<=0;document.getElementById("mnext").disabled=k<0||k>=LIST.length-1;
  if(md.hidden){lastFocus=document.activeElement;md.hidden=false;document.body.style.overflow="hidden"}
  md.querySelector(".mbox").scrollTop=0;document.getElementById("mclose").focus();
 }
 function closeP(){md.hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
-document.getElementById("pgrid").onclick=e=>{const b=e.target.closest(".pc");if(b)openP(+b.dataset.i)};
+document.getElementById("pgrid").onclick=e=>{const b=e.target.closest(".pc,.pl");if(b)openP(+b.dataset.i)};
 document.getElementById("mclose").onclick=closeP;
 md.onclick=e=>{if(e.target===md)closeP()};
 const step=d=>{const k=LIST.indexOf(cur)+d;if(k>=0&&k<LIST.length)openP(LIST[k])};
@@ -655,6 +702,152 @@ document.getElementById("mprev").onclick=()=>step(-1);
 document.getElementById("mnext").onclick=()=>step(1);
 document.addEventListener("keydown",e=>{if(md.hidden)return;if(e.key==="Escape")closeP();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 window.openByName=n=>{const i=PJ.findIndex(p=>p[0]===n||p[0].startsWith(n+" "));if(i>=0){if(!LIST.includes(i)){q.value="";fe.value="-1";pj()}openP(i);return true}return false};
+
+/* Relaciones: p=[padre/madre, hijo/a], s=[cónyuge, cónyuge], h=[hermano/a, hermano/a], o=[A, A→B, B, B→A, ref] */
+const F=new Set(["Eva","Sara","Agar","Rebeca","Raquel","Lea","Tamar (nuera de Judá)","María (hermana de Moisés)","Rahab","Débora","Jael","Dalila","Rut","Noemí","Ana (madre de Samuel)","Mical","Abigail","Betsabé","Reina de Sabá","Jezabel","Atalía","Ester","María, madre de Jesús","María Magdalena","Dorcas (Tabita)","Lidia","La mujer samaritana"]);
+const REL=[
+ ["p","Adán","Caín","Gn 4:1"],["p","Adán","Abel","Gn 4:2"],["p","Adán","Set","Gn 4:25"],["p","Eva","Caín","Gn 4:1"],["p","Eva","Abel","Gn 4:2"],["p","Eva","Set","Gn 4:25"],["s","Adán","Eva","Gn 2:24-25"],["h","Caín","Abel","Gn 4:8"],["h","Caín","Set",""],["h","Abel","Set",""],
+ ["p","Enoc","Matusalén","Gn 5:21"],["p","Matusalén","Lamec (padre de Noé)","Gn 5:25"],["p","Lamec (padre de Noé)","Noé","Gn 5:29"],
+ ["o","Enoc","descendiente de",'Set',"antepasado de","Gn 5:6-18"],
+ ["p","Noé","Sem","Gn 5:32"],["p","Noé","Cam","Gn 5:32"],["p","Noé","Jafet","Gn 5:32"],["h","Sem","Cam",""],["h","Sem","Jafet",""],["h","Cam","Jafet",""],
+ ["o","Nimrod","nieto de","Cam","abuelo de","Gn 10:6-8"],["o","Taré","descendiente de","Sem","antepasado de","Gn 11:10-24"],
+ ["p","Taré","Abraham","Gn 11:26"],["p","Taré","Sara","Gn 20:12"],["s","Abraham","Sara","Gn 11:29"],["s","Abraham","Agar","Gn 16:3"],
+ ["o","Lot","sobrino de","Abraham","tío de","Gn 12:5"],["o","Melquisedec","bendijo a","Abraham","dio los diezmos a","Gn 14:18-20"],
+ ["p","Abraham","Ismael","Gn 16:15"],["p","Agar","Ismael","Gn 16:15"],["p","Abraham","Isaac","Gn 21:3"],["p","Sara","Isaac","Gn 21:3"],["h","Ismael","Isaac","Gn 25:9"],
+ ["s","Isaac","Rebeca","Gn 24:67"],["h","Labán","Rebeca","Gn 24:29"],["p","Isaac","Esaú","Gn 25:25"],["p","Isaac","Jacob (Israel)","Gn 25:26"],["p","Rebeca","Esaú","Gn 25:25"],["p","Rebeca","Jacob (Israel)","Gn 25:26"],["h","Esaú","Jacob (Israel)","Gn 25:24"],
+ ["p","Labán","Raquel","Gn 29:16"],["p","Labán","Lea","Gn 29:16"],["h","Raquel","Lea","Gn 29:16"],["s","Jacob (Israel)","Raquel","Gn 29:28"],["s","Jacob (Israel)","Lea","Gn 29:23"],
+ ["p","Jacob (Israel)","Rubén","Gn 29:32"],["p","Jacob (Israel)","Leví","Gn 29:34"],["p","Jacob (Israel)","Judá","Gn 29:35"],["p","Jacob (Israel)","José","Gn 30:24"],["p","Jacob (Israel)","Benjamín","Gn 35:18"],
+ ["p","Lea","Rubén","Gn 29:32"],["p","Lea","Leví","Gn 29:34"],["p","Lea","Judá","Gn 29:35"],["p","Raquel","José","Gn 30:24"],["p","Raquel","Benjamín","Gn 35:18"],
+ ["h","Rubén","Leví",""],["h","Rubén","Judá",""],["h","Leví","Judá",""],["h","José","Benjamín","Gn 43:29"],["h","José","Rubén","Gn 37:21"],["h","José","Judá","Gn 37:26"],["h","José","Leví",""],["h","Benjamín","Judá","Gn 44:33"],["h","Benjamín","Rubén",""],["h","Benjamín","Leví",""],
+ ["o","Tamar (nuera de Judá)","nuera de","Judá","suegro de","Gn 38:6"],
+ ["o","Moisés","bisnieto de","Leví","bisabuelo de","Éx 6:16-20"],["o","Aarón","bisnieto de","Leví","bisabuelo de","Éx 6:16-20"],["o","María (hermana de Moisés)","bisnieta de","Leví","bisabuelo de","Nm 26:59"],
+ ["h","Moisés","Aarón","Éx 4:14"],["h","Moisés","María (hermana de Moisés)","Nm 26:59"],["h","Aarón","María (hermana de Moisés)","Éx 15:20"],
+ ["o","Jetro","suegro de","Moisés","yerno de","Éx 3:1"],["o","Faraón del Éxodo","se enfrentó a","Moisés","se enfrentó a","Éx 5–14"],
+ ["o","Coré","primo de","Moisés","primo de","Éx 6:18-21"],["o","Coré","se rebeló contra","Aarón","fue desafiado por","Nm 16:3"],
+ ["o","Finees","nieto de","Aarón","abuelo de","Éx 6:25"],["o","Bezaleel","construyó el tabernáculo encargado a","Moisés","encargó el tabernáculo a","Éx 31:1-6"],
+ ["o","Balaam","contratado contra el Israel de","Moisés","contemporáneo de","Nm 22"],
+ ["o","Josué","ayudante y sucesor de","Moisés","mentor de","Éx 24:13; Nm 27:18"],["o","Caleb","compañero espía de","Josué","compañero espía de","Nm 14:6"],
+ ["o","Otoniel","yerno de","Caleb","suegro de","Jos 15:17"],["o","Rahab","escondió a los espías de","Josué","perdonó la vida a","Jos 6:25"],["o","Acán","juzgado por","Josué","juzgó a","Jos 7:19-25"],
+ ["o","Jael","alabada en el cántico de","Débora","alabó a","Jue 5:24"],["o","Dalila","traicionó a","Sansón","fue traicionado por","Jue 16:18"],
+ ["o","Noemí","suegra de","Rut","nuera de","Rt 1:4"],["s","Booz","Rut","Rt 4:13"],["p","Rahab","Booz","Mt 1:5"],
+ ["o","David","bisnieto de","Booz","bisabuelo de","Rt 4:21-22"],["o","David","bisnieto de","Rut","bisabuela de","Rt 4:13-17"],
+ ["o","Elí","crió en el tabernáculo a","Samuel","fue criado por","1 S 2:11"],["p","Ana (madre de Samuel)","Samuel","1 S 1:20"],
+ ["o","Samuel","ungió a","Saúl","fue ungido por","1 S 10:1"],["o","Samuel","ungió a","David","fue ungido por","1 S 16:13"],
+ ["p","Saúl","Jonatán","1 S 14:1"],["p","Saúl","Mical","1 S 14:49"],["h","Jonatán","Mical",""],["o","Saúl","persiguió a","David","perdonó la vida a","1 S 24"],
+ ["s","David","Mical","1 S 18:27"],["s","David","Abigail","1 S 25:42"],["s","David","Betsabé","2 S 11:27"],["s","Urías heteo","Betsabé","2 S 11:3"],
+ ["o","Jonatán","amigo íntimo de","David","amigo íntimo de","1 S 18:1-3"],["p","Jonatán","Mefi-boset","2 S 4:4"],["o","David","sentó a su mesa a","Mefi-boset","fue acogido por","2 S 9:7"],
+ ["o","David","venció a","Goliat","fue vencido por","1 S 17:50"],["o","Joab","sobrino y general de","David","tío de","1 Cr 2:16"],["o","David","mandó a la muerte a","Urías heteo","sirvió fielmente a","2 S 11:15"],
+ ["p","David","Absalón","2 S 3:3"],["p","David","Salomón","2 S 12:24"],["p","Betsabé","Salomón","2 S 12:24"],["h","Absalón","Salomón",""],["o","Joab","mató a","Absalón","murió a manos de","2 S 18:14"],
+ ["o","Natán","profeta que confrontó a","David","fue confrontado por","2 S 12:7"],["o","Natán","apoyó para el trono a","Salomón","fue apoyado por","1 R 1:11-34"],["o","Asaf","músico nombrado por","David","nombró músico a","1 Cr 16:4-5"],
+ ["o","Reina de Sabá","visitó a","Salomón","recibió a","1 R 10:1"],["p","Salomón","Roboam","1 R 11:43"],["o","Jeroboam","siervo rebelde de","Salomón","quiso matar a","1 R 11:26-40"],["o","Jeroboam","rey rival de","Roboam","rey rival de","1 R 12"],
+ ["o","Asa","nieto de","Roboam","abuelo de","1 R 15:8"],["p","Asa","Josafat","1 R 22:41"],
+ ["s","Acab","Jezabel","1 R 16:31"],["p","Acab","Atalía","2 R 8:18"],["o","Atalía","abuela de","Joás (rey de Judá)","nieto de","2 R 11:1-2"],
+ ["o","Elías","enfrentó a","Acab","persiguió a","1 R 18:17-18"],["o","Elías","huyó de","Jezabel","amenazó de muerte a","1 R 19:2-3"],["o","Elías","maestro de","Eliseo","discípulo y sucesor de","1 R 19:19-21"],
+ ["o","Eliseo","sanó a","Naamán","fue sanado por","2 R 5:14"],["o","Eliseo","mandó ungir a","Jehú","fue ungido por orden de","2 R 9:1-6"],["o","Jehú","ordenó la muerte de","Jezabel","murió por orden de","2 R 9:33"],
+ ["o","Uzías","nieto de","Joás (rey de Judá)","abuelo de","2 R 14:1; 15:1"],["o","Ezequías","bisnieto de","Uzías","bisabuelo de","2 R 15:7,38; 16:20"],["p","Ezequías","Manasés (rey de Judá)","2 R 20:21"],["o","Josías","nieto de","Manasés (rey de Judá)","abuelo de","2 R 21:18,24"],
+ ["o","Isaías","tuvo su visión el año en que murió","Uzías","murió el año de la visión de","Is 6:1"],["o","Isaías","profeta consejero de","Ezequías","fue aconsejado por","2 R 19–20"],
+ ["o","Miqueas","contemporáneo de","Isaías","contemporáneo de","Mi 1:1; Is 1:1"],["o","Oseas","contemporáneo de","Isaías","contemporáneo de","Os 1:1; Is 1:1"],["o","Amós","profetizó en días de","Uzías","reinaba cuando profetizó","Am 1:1"],
+ ["o","Jeremías","profetizó desde el reinado de","Josías","reinaba cuando comenzó","Jer 1:2"],["o","Baruc","escriba de","Jeremías","dictaba a","Jer 36:4"],
+ ["o","Nabucodonosor","llevó cautivo a","Daniel","sirvió en la corte de","Dn 1:1-6"],["o","Daniel","compañero de","Sadrac, Mesac y Abed-nego","compañeros de","Dn 1:6-7"],["o","Nabucodonosor","echó al horno a","Sadrac, Mesac y Abed-nego","desobedecieron a","Dn 3"],
+ ["o","Belsasar","llamado hijo (descendiente) de","Nabucodonosor","antecesor de","Dn 5:2"],["o","Daniel","interpretó la escritura de","Belsasar","fue juzgado según","Dn 5:25-28"],["o","Ezequiel","menciona como justo a","Daniel","es mencionado por","Ez 14:14"],
+ ["o","Ciro","permitió el regreso de","Zorobabel","volvió por el decreto de","Esd 1–2"],["o","Hageo y Zacarías","animaron a","Zorobabel","fue animado por","Esd 5:1-2"],
+ ["o","Esdras","colaboró con","Nehemías","colaboró con","Neh 8:9"],["o","Mardoqueo","primo y tutor de","Ester","prima de","Est 2:7"],["o","Amán","enemigo de","Mardoqueo","enemigo de","Est 3:5-6"],["o","Ester","desenmascaró a","Amán","fue denunciado por","Est 7:6"],
+ ["o","Malaquías","anunció al mensajero que es","Juan el Bautista","cumplió lo anunciado por","Mal 3:1; Mt 11:10"],
+ ["o","David","descendiente de","Judá","antepasado de","Rt 4:18-22; Mt 1:3-6"],["o","Zorobabel","descendiente de","Josías","antepasado de","Mt 1:11-12"],["o","José de Nazaret","descendiente de","Zorobabel","antepasado de","Mt 1:13-16"],["o","Jesús","descendiente de","David","antepasado de","Mt 1:1"],
+ ["p","María, madre de Jesús","Jesús","Lc 2:7"],["s","José de Nazaret","María, madre de Jesús","Mt 1:24"],["o","José de Nazaret","padre adoptivo de","Jesús","hijo legal de","Mt 1:25; Lc 3:23"],
+ ["o","Zacarías y Elisabet","padres de","Juan el Bautista","hijo de","Lc 1:13,57"],["o","Zacarías y Elisabet","parientes de","María, madre de Jesús","pariente de","Lc 1:36"],
+ ["o","Juan el Bautista","bautizó a","Jesús","fue bautizado por","Mt 3:13-17"],["o","Herodes Antipas","mandó decapitar a","Juan el Bautista","murió por orden de","Mr 6:27"],
+ ["o","Simeón y Ana la profetisa","recibieron en el templo a","Jesús","fue presentado ante","Lc 2:25-38"],["o","Herodes el Grande","quiso matar al niño","Jesús","escapó de","Mt 2:13-16"],
+ ["o","Jacobo, hermano del Señor","hermano de","Jesús","hermano de","Mt 13:55; Gá 1:19"],["o","Judas, hermano del Señor","hermano de","Jesús","hermano de","Mt 13:55"],["h","Jacobo, hermano del Señor","Judas, hermano del Señor","Jud 1"],
+ ["h","Pedro","Andrés","Jn 1:40"],["h","Jacobo, hijo de Zebedeo","Juan, el apóstol","Mt 4:21"],
+ ["o","Andrés","llevó a Jesús a","Pedro","fue llevado a Jesús por","Jn 1:41-42"],["o","Felipe, el apóstol","llevó a Jesús a","Natanael","fue llevado a Jesús por","Jn 1:45"],
+ ...["Pedro","Andrés","Jacobo, hijo de Zebedeo","Juan, el apóstol","Felipe, el apóstol","Mateo","Tomás","Judas Iscariote"].map(n=>["o",n,"apóstol de","Jesús","maestro de","Mt 10:2-4"]),
+ ["o","Natanael","discípulo de","Jesús","maestro de","Jn 1:49"],["o","Judas Iscariote","entregó a","Jesús","fue entregado por","Mt 26:47-49"],["o","Pedro","negó tres veces a","Jesús","restauró a","Lc 22:61; Jn 21:15-17"],
+ ["o","Juan, el apóstol","recibió en su casa a","María, madre de Jesús","quedó al cuidado de","Jn 19:26-27"],["o","María Magdalena","primera testigo de la resurrección de","Jesús","se apareció primero a","Jn 20:16-18"],
+ ["o","Marta y María de Betania","hermanas de","Lázaro","hermano de","Jn 11:1"],["o","Jesús","resucitó a","Lázaro","fue resucitado por","Jn 11:43-44"],["o","Marta y María de Betania","amigas de","Jesús","amigo de","Jn 11:5"],
+ ["o","Nicodemo","dialogó de noche con","Jesús","enseñó a","Jn 3:1-21"],["o","Nicodemo","sepultó a Jesús junto a","José de Arimatea","sepultó a Jesús junto a","Jn 19:38-40"],["o","José de Arimatea","dio su sepulcro a","Jesús","fue sepultado por","Mt 27:57-60"],
+ ["o","La mujer samaritana","conversó junto al pozo con","Jesús","se reveló como Mesías a","Jn 4:26"],["o","Zaqueo","recibió en su casa a","Jesús","visitó a","Lc 19:5-6"],["o","Bartimeo","fue sanado por","Jesús","sanó a","Mr 10:52"],["o","El malhechor arrepentido","crucificado junto a","Jesús","prometió el paraíso a","Lc 23:43"],
+ ["o","Caifás","condenó a","Jesús","fue interrogado por","Mt 26:57-66"],["o","Poncio Pilato","entregó a la cruz a","Jesús","fue juzgado por","Jn 19:16"],["o","Poncio Pilato","soltó a","Barrabás","fue liberado por","Mt 27:26"],["o","Herodes Antipas","se hizo amigo de","Poncio Pilato","se hizo amigo de","Lc 23:12"],["o","Herodes Antipas","interrogó a","Jesús","fue interrogado por","Lc 23:8-11"],
+ ["o","Matías","reemplazó a","Judas Iscariote","fue reemplazado por","Hch 1:26"],["o","Esteban","uno de los siete junto a","Felipe, el evangelista","uno de los siete junto a","Hch 6:5"],["o","Pablo (Saulo de Tarso)","aprobó la muerte de","Esteban","murió ante","Hch 8:1"],
+ ["o","Felipe, el evangelista","bautizó a","El eunuco etíope","fue bautizado por","Hch 8:38"],["o","Pedro","confrontó a","Ananías y Safira","fueron confrontados por","Hch 5:3-9"],["o","Pedro","resucitó a","Dorcas (Tabita)","fue resucitada por","Hch 9:40"],["o","Pedro","predicó en casa de","Cornelio","escuchó la predicación de","Hch 10:34-44"],
+ ["o","Ananías de Damasco","oró por","Pablo (Saulo de Tarso)","recuperó la vista por","Hch 9:17-18"],["o","Bernabé","presentó a los apóstoles y acompañó a","Pablo (Saulo de Tarso)","compañero de misión de","Hch 9:27; 13:2"],["o","Bernabé","primo de","Juan Marcos","primo de","Col 4:10"],
+ ["o","Silas","compañero de misión de","Pablo (Saulo de Tarso)","compañero de misión de","Hch 15:40"],["o","Timoteo","hijo en la fe de","Pablo (Saulo de Tarso)","padre en la fe de","1 Ti 1:2"],["o","Tito","colaborador de","Pablo (Saulo de Tarso)","escribió una carta a","Tit 1:4"],["o","Lucas","compañero de viaje de","Pablo (Saulo de Tarso)","compañero de viaje de","Col 4:14; 2 Ti 4:11"],
+ ["o","Juan Marcos","acompañó a","Pablo (Saulo de Tarso)","acompañó y luego valoró a","Hch 13:13; 2 Ti 4:11"],["o","Juan Marcos","llamado «hijo» por","Pedro","llama «hijo» a","1 P 5:13"],
+ ["o","Lidia","hospedó a","Pablo (Saulo de Tarso)","bautizó a","Hch 16:14-15"],["o","El carcelero de Filipos","fue bautizado por","Pablo (Saulo de Tarso)","bautizó a","Hch 16:33"],["o","Silas","cantó en la cárcel junto a","Pablo (Saulo de Tarso)","cantó en la cárcel junto a","Hch 16:25"],
+ ["o","Priscila y Aquila","colaboradores de","Pablo (Saulo de Tarso)","trabajó con","Hch 18:2-3"],["o","Priscila y Aquila","instruyeron a","Apolos","fue instruido por","Hch 18:26"],["o","Apolos","regó lo plantado por","Pablo (Saulo de Tarso)","plantó lo que regó","1 Co 3:6"],
+ ["o","Jacobo, hermano del Señor","columna de la iglesia junto a","Pedro","columna de la iglesia junto a","Gá 2:9"],["o","Filemón y Onésimo","recibieron una carta de","Pablo (Saulo de Tarso)","escribió a","Flm 1"],["o","Félix, Festo y Agripa","escucharon la defensa de","Pablo (Saulo de Tarso)","se defendió ante","Hch 24–26"],["o","Eutico","fue levantado por","Pablo (Saulo de Tarso)","levantó a","Hch 20:9-12"]
+];
+const NI={};PJ.forEach((p,i)=>NI[p[0]]=i);
+var GR={};const addR=(a,b,lab,g,ref)=>{(GR[a]=GR[a]||[]).push({to:b,lab,g,ref})};
+const gx=(n,m,f)=>F.has(n)?f:m;
+for(const r of REL){
+ const [t,a,b]=r;
+ if(t==="p"){addR(a,b,gx(a,"padre de","madre de"),"Hijos",r[3]);addR(b,a,gx(b,"hijo de","hija de"),"Padres",r[3])}
+ else if(t==="s"){addR(a,b,gx(a,"esposo de","esposa de"),"Cónyuges",r[3]);addR(b,a,gx(b,"esposo de","esposa de"),"Cónyuges",r[3])}
+ else if(t==="h"){addR(a,b,gx(a,"hermano de","hermana de"),"Hermanos",r[3]);addR(b,a,gx(b,"hermano de","hermana de"),"Hermanos",r[3])}
+ else{addR(a,r[3],r[2],"Otras relaciones",r[5]);addR(r[3],a,r[4],"Otras relaciones",r[5])}
+}
+const chip=(n,extra)=>`<button class="rchip" data-go="${NI[n]}">${n}${extra?`<small>${extra}</small>`:''}</button>`;
+function relHTML(i){
+ const n=PJ[i][0],R=GR[n]||[];if(!R.length)return'';
+ const g=k=>R.filter(r=>r.g===k);
+ const row=(k,arr)=>arr.length?`<div class="trow"><span class="tl">${k}</span><div>${arr.map(r=>chip(r.to)).join('')}</div></div>`:'';
+ const par=g("Padres"),sp=g("Cónyuges"),ch=g("Hijos"),sib=g("Hermanos"),oth=g("Otras relaciones");
+ let t='';
+ if(par.length||sp.length||ch.length){
+  t+=`<div class="tree">${row("Padres",par)}${par.length?'<div class="tline"></div>':''}<div class="trow tme"><span class="tl">Persona</span><div><span class="rme">${n}</span>${sp.map(r=>`<span class="tamp">+</span>`+chip(r.to)).join('')}</div></div>${ch.length?'<div class="tline"></div>':''}${row("Hijos",ch)}</div>`;
+ }
+ if(sib.length)t+=`<div class="rgrp"><span class="tl">Hermanos</span><div>${sib.map(r=>chip(r.to)).join('')}</div></div>`;
+ if(oth.length)t+=`<div class="rgrp"><span class="tl">Otras relaciones</span><ul class="rl">${oth.map(r=>`<li><span>${r.lab}</span> ${chip(r.to)}${r.ref?`<em>${r.ref}</em>`:''}</li>`).join('')}</ul></div>`;
+ return`<h4>Familia y relaciones</h4>${t}`;
+}
+/* Camino entre dos personajes */
+function pathBetween(a,b){
+ if(a===b)return[a];const prev={[a]:null},Q=[a];
+ while(Q.length){const c=Q.shift();for(const r of GR[c]||[]){if(r.to in prev)continue;prev[r.to]={from:c,lab:r.lab};if(r.to===b){const P=[b];let x=b;while(prev[x]){P.unshift(prev[x]);x=prev[x].from;P.unshift(x)}return P}Q.push(r.to)}}
+ return null;
+}
+/* Selección */
+var SEL=[];try{SEL=JSON.parse(localStorage.getItem("cb-sel")||"[]").filter(n=>n in NI)}catch(e){}
+const saveSel=()=>{try{localStorage.setItem("cb-sel",JSON.stringify(SEL))}catch(e){};document.getElementById("selN").textContent=SEL.length};
+function toggleSel(n){const k=SEL.indexOf(n);if(k<0)SEL.push(n);else SEL.splice(k,1);saveSel()}
+mb.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){openP(+g.dataset.go);return}
+ const s=e.target.closest("[data-star]");if(s){toggleSel(PJ[cur][0]);s.outerHTML=starBtn(cur);pj();renderSel()}
+});
+const starBtn=i=>{const on=SEL.includes(PJ[i][0]);return`<button class="star${on?' on':''}" data-star aria-pressed="${on}">${on?'★ En mi selección':'☆ Añadir a mi selección'}</button>`};
+/* Pestañas de Personajes */
+pmode="cards";psort="bib";var ptab="exp";
+const ptabs=document.getElementById("ptabs");
+ptabs.onclick=e=>{const b=e.target.closest("button");if(!b)return;ptab=b.dataset.p;ptabs.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));["exp","sel","con"].forEach(k=>document.getElementById("p"+k).hidden=k!==ptab);if(ptab==="sel")renderSel()};
+document.getElementById("pview").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m)pmode=b.dataset.m;if(b.dataset.s)psort=b.dataset.s;document.querySelectorAll("#pview button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m?x.dataset.m===pmode:x.dataset.s===psort));pj()};
+function renderSel(){
+ const el=document.getElementById("pselList");
+ if(!SEL.length){el.innerHTML='<p class="mut">Aún no has seleccionado a nadie. Abre la ficha de un personaje y toca «☆ Añadir a mi selección».</p>';return}
+ const S=[...SEL].sort((a,b)=>NI[a]-NI[b]);
+ const links=[];for(let x=0;x<S.length-1;x++){const P=pathBetween(S[x],S[x+1]);if(P)links.push(pathHTML(P))}
+ el.innerHTML=`<div class="selbar"><button id="selCopy">Copiar historias</button><button id="selClear">Vaciar selección</button><span class="mut small" id="selMsg"></span></div>`+
+ (links.length?`<h3>Cómo se conectan</h3>${links.join('')}`:'')+
+ `<h3>Sus historias, en orden bíblico</h3>`+S.map(n=>{const p=PJ[NI[n]];return`<article class="selc"><h4>${n} <small>${ERAS[p[1]][2]}</small></h4><p>${p[3]}</p><p class="why2">${p[4]}</p><p class="small"><b>Versículos:</b> ${p[5].map(v=>v[0]).join(' · ')}</p><button class="rchip" data-open="${NI[n]}">Ver ficha</button></article>`}).join('');
+}
+document.getElementById("psel").addEventListener("click",e=>{
+ const o=e.target.closest("[data-open]");if(o){openP(+o.dataset.open);return}
+ const g=e.target.closest("[data-go]");if(g){openP(+g.dataset.go);return}
+ if(e.target.id==="selClear"){SEL=[];saveSel();renderSel();pj()}
+ if(e.target.id==="selCopy"){const S=[...SEL].sort((a,b)=>NI[a]-NI[b]);const txt=S.map(n=>{const p=PJ[NI[n]];return`${n.toUpperCase()}\n${p[3]}\nPor qué se le recuerda: ${p[4]}\nVersículos: ${p[5].map(v=>v[0]+' ('+v[1]+')').join('; ')}`}).join('\n\n');
+  const m=document.getElementById("selMsg");try{navigator.clipboard.writeText(txt).then(()=>m.textContent="Copiado.",()=>m.textContent="No se pudo copiar.")}catch(err){m.textContent="No se pudo copiar."}}
+});
+function pathHTML(P){let s='<div class="path">';for(let k=0;k<P.length;k++){const x=P[k];if(typeof x==="string")s+=chip(x);else s+=`<span class="plab">${x.lab}</span>`}return s+'</div>'}
+/* Conexiones */
+const ca=document.getElementById("ca"),cb=document.getElementById("cb");
+const opts=[...PJ].map(p=>p[0]).sort((a,b)=>a.localeCompare(b,"es")).map(n=>`<option>${n}</option>`).join('');
+ca.innerHTML=cb.innerHTML=opts;ca.value="Abraham";cb.value="Jesús";
+function conn(){const P=pathBetween(ca.value,cb.value),el=document.getElementById("cres");
+ if(!P){el.innerHTML='<p class="mut">No hay una conexión registrada entre estos dos personajes en esta app.</p>';return}
+ const steps=(P.length-1)/2;el.innerHTML=`<p><b>${steps} ${steps===1?'paso':'pasos'}</b> los separan. Toca un nombre para ver su ficha.</p>${pathHTML(P)}<p class="mut small">Cada flecha se lee de izquierda a derecha: «${P[0]} es ${P[1]&&P[1].lab} ${P[2]||''}».</p>`}
+ca.onchange=cb.onchange=conn;document.getElementById("cswap").onclick=()=>{const t=ca.value;ca.value=cb.value;cb.value=t;conn()};
+document.getElementById("cres").onclick=e=>{const g=e.target.closest("[data-go]");if(g)openP(+g.dataset.go)};
+conn();saveSel();
 
 
 /* Libros: [nombre, caps, grupo, autor, resumen, versículo] */
@@ -727,8 +920,8 @@ qz.onclick=e=>{const b=e.target.closest(".qo button");if(b&&!qa){qa=true;const q
 qRender();
 
 /* Navegación */
-const VIEWS={inicio:["",""],cronologia:["Cronología","Adán a José · mueve el año y toca las barras"],personajes:["Personajes","167 fichas con historia y versículos"],libros:["Los 66 libros","Capítulos, autor y resumen"],descubre:["Descubre","Datos, edades, récords y quiz"]};
-const TILES=[["cronologia","Viaje en el tiempo","Quién estaba vivo en cada año","#0f3d3e","M4 6h10M6 12h12M8 18h10"],["personajes","167 personajes","Su historia y sus versículos","#c4462f","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"],["libros","66 libros","1.189 capítulos resumidos","#3b6fb6","M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"],["descubre-records","Récords","Lo más largo, corto y extremo","#b38b16","M12 3l2.5 6 6.5.5-5 4 1.5 6.5L12 16l-5.5 4 1.5-6.5-5-4 6.5-.5z"],["descubre-quiz","Quiz","10 preguntas para probarte","#7c5cd6","M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V15M12 19h.01"],["descubre-edades","Edades","Todas las que da la Biblia","#2e7a4f","M4 20V10M10 20V4M16 20v-7M22 20H2"],["descubre-datos","Datos curiosos","Cadena de vidas y coincidencias","#c47a1e","M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"],["descubre-eras","Etapas","La historia en 12 pasos","#5a4a8f","M3 12h18M7 8v8M12 6v12M17 9v6"]];
+const VIEWS={inicio:["",""],cronologia:["Cronología","Adán a José · mueve el año y toca las barras"],personajes:["Personajes","Fichas, tu selección y conexiones entre ellos"],libros:["Los 66 libros","Capítulos, autor y resumen"],descubre:["Descubre","Datos, edades, récords y quiz"]};
+const TILES=[["cronologia","Viaje en el tiempo","Quién estaba vivo en cada año","#0f3d3e","M4 6h10M6 12h12M8 18h10"],["personajes","167 personajes","Historia, familia y versículos","#c4462f","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6"],["libros","66 libros","1.189 capítulos resumidos","#3b6fb6","M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"],["descubre-records","Récords","Lo más largo, corto y extremo","#b38b16","M12 3l2.5 6 6.5.5-5 4 1.5 6.5L12 16l-5.5 4 1.5-6.5-5-4 6.5-.5z"],["descubre-quiz","Quiz","10 preguntas para probarte","#7c5cd6","M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V15M12 19h.01"],["descubre-edades","Edades","Todas las que da la Biblia","#2e7a4f","M4 20V10M10 20V4M16 20v-7M22 20H2"],["descubre-datos","Datos curiosos","Cadena de vidas y coincidencias","#c47a1e","M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"],["descubre-eras","Etapas","La historia en 12 pasos","#5a4a8f","M3 12h18M7 8v8M12 6v12M17 9v6"]];
 document.getElementById("tiles").innerHTML=TILES.map(t=>`<a class="tile" href="#${t[0]}" style="background:${t[3]}"><b>${t[1]}</b><span>${t[2]}</span><svg viewBox="0 0 24 24"><path d="${t[4]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
 function route(){
  let hs=location.hash.slice(1)||"inicio",v=hs,sub="";

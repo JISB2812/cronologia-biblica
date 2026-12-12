@@ -1,5 +1,5 @@
 // Cambia VERSION en cada actualización para renovar la caché.
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "cronologia-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 
