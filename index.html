@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cronología bíblica RVR1960</title>
+<meta name="claude:search" content="Cronología interactiva con fichas de más de 160 personajes bíblicos (historia, por qué se les recuerda y versículos más conocidos), edades registradas y los patriarcas bíblicos de Adán a José según Génesis 5 y 11 (Reina-Valera 1960), con barras de vida, comparador de años compartidos y datos verificados. Incluye fichas de personajes del Antiguo y Nuevo Testamento con referencias, y los 66 libros de la Biblia con capítulos, autor tradicional y resumen. Parecido a una línea de tiempo genealógica o un atlas bíblico.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#13201f,#e9eeec);--mut:light-dark(#5b6967,#9fb0ad);--deep:light-dark(#0f3d3e,#0b2a2b);--card:light-dark(#f3f6f5,#162022);--line:light-dark(#d9e1df,#2a3739);--acc:#ff6b4a;--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}
+p{max-width:70ch}
+.mut{color:var(--mut)}.small{font-size:14px}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:var(--on);padding:40px 0 28px}
+header h1{font-size:clamp(32px,5.4vw,52px);max-width:22ch}
+header p{color:#cfe3e1;margin:0}
+.hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+.hs div{border-top:3px solid var(--acc);padding-top:8px;font-size:14.5px;color:#cfe3e1}
+.hs b{display:block;font-family:Fraunces,serif;font-size:clamp(30px,4.5vw,44px);color:#fff;line-height:1.05}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);border-top:1px solid #ffffff22}
+nav .w{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover{background:#ffffff1a}
+@media(max-width:900px){nav{position:static}}
+</style>
+<header>
+  <div class="w">
+    <h1>De Adán a José: 2.309 años que se tocan unos a otros</h1>
+    <p>Cifras tomadas de Génesis 5, 11, 25, 35, 47 y 50 (Reina-Valera 1960). Toca una barra para ver su ficha o mueve el control del año para viajar en el tiempo.</p>
+    <div class="hs"><div><b>969</b>años vivió Matusalén, el más longevo</div><div><b>1656</b>año del diluvio contando desde Adán</div><div><b>56</b>años coincidieron Adán y Lamec, el padre de Noé</div><div><b id="hsChain">4</b>vidas bastan para enlazar a Adán con José</div></div>
+  </div>
+</header>
+<nav><div class="w">
+  <a href="#cronologia">Cronología</a><a href="#comparar">Comparar</a><a href="#datos">Datos verificados</a><a href="#edades">Edades</a><a href="#records">Récords</a><a href="#quiz">Quiz</a><a href="#eras">Eras</a><a href="#personajes">Personajes</a><a href="#libros">66 libros</a><a href="#notas">Notas</a>
+</div></nav>
+
+<style>
+#cronologia{padding-top:28px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.chart{position:relative;border-top:1px solid var(--line)}
+.axis{position:relative;height:26px;margin-left:var(--lab);font-size:12.5px;color:var(--mut)}
+.axis span{position:absolute;transform:translateX(-50%);top:4px}
+.row{display:grid;grid-template-columns:var(--lab) 1fr;align-items:center;min-height:30px;cursor:pointer;border-radius:6px}
+.row:hover,.row.sel{background:var(--card)}
+.row .n{font-weight:600;font-size:14.5px;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t{position:relative;height:22px}
+.bar{position:absolute;top:0;height:22px;border-radius:5px;color:#111;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;padding:0 6px;white-space:nowrap;overflow:hidden}
+.bar i{font-style:normal;opacity:.75;font-weight:600}
+.flood{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);z-index:2;pointer-events:none}
+.flood b{position:absolute;top:-2px;left:6px;font-size:12px;color:var(--acc);white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:14px;padding:18px;align-self:start;position:sticky;top:70px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0}
+.panel dt{color:var(--mut)}.panel dd{margin:0;font-weight:600}
+.chip{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 9px;margin:2px;font-size:13.5px}
+:root{--lab:108px}@media(max-width:600px){:root{--lab:84px}.row .n{font-size:13px}.bar{font-size:11px}}
+</style>
+<section id="cronologia"><div class="w">
+  <div class="ctl">
+    <span class="mut small">Nacimiento de Abram:</span>
+    <div class="seg" role="group" aria-label="Año de nacimiento de Abram">
+      <button id="ab1948" aria-pressed="true">Año 1948 (Gn 11:26)</button>
+      <button id="ab2008" aria-pressed="false">Año 2008 (Gn 11:32 + Hch 7:4)</button>
+    </div>
+  </div>
+  <style>
+  .tm{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+  .tm .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;justify-content:space-between}
+  .tm .yr{font-family:Fraunces,serif;font-size:clamp(30px,5vw,44px);line-height:1;color:var(--acc)}
+  .tm input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+  .ev{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .ev button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:14.5px}
+  .ev button:hover{border-color:var(--acc)}
+  #alive{margin-top:8px;font-size:15px}
+  .yl{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);z-index:3;pointer-events:none;opacity:.65}
+  .row.off{opacity:.28}
+  </style>
+  <div class="tm">
+    <div class="top"><div><span class="mut small">Año desde la creación</span><div class="yr" id="yr">930</div></div><div class="small mut" id="evname">Muere Adán</div></div>
+    <input type="range" id="yrng" min="0" max="2400" step="1" value="930" aria-label="Año desde la creación">
+    <div class="ev" id="evs"></div>
+    <div id="alive"></div>
+  </div>
+  <div class="layout">
+    <div class="scroll"><div class="chart" id="chart" style="min-width:520px"></div></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <p class="mut small">Escala: años desde la creación (Anno Mundi), sumando la edad de cada padre al engendrar, según el texto masorético que traduce la RVR1960. Las barras de Abraham en adelante se mueven con el selector.</p>
+</div></section>
+
+<style>
+#comparar{background:var(--deep);color:#fff}
+#comparar .mut{color:#cfe3e1}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:18px 0}
+.cmp select{width:100%;min-height:46px;border-radius:10px;border:0;padding:0 12px;background:#fff;color:#13201f}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.big{font-family:Fraunces,serif;font-size:clamp(56px,10vw,96px);line-height:1;color:var(--acc)}
+.mini{position:relative;height:56px;background:#ffffff14;border-radius:8px;margin-top:10px}
+.mini div{position:absolute;height:20px;border-radius:4px}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="comparar"><div class="w">
+  <h2>¿Cuántos años compartieron?</h2>
+  <p class="mut">Elige dos personas. El cálculo usa las mismas cifras del gráfico.</p>
+  <div class="cmp">
+    <label>Persona A<select id="pa"></select></label>
+    <label>Persona B<select id="pb"></select></label>
+  </div>
+  <div class="res"><div class="big" id="ov">0</div><div id="ovt"></div></div>
+  <div class="mini" id="mini"></div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
+.fact{background:var(--card);border-radius:14px;padding:18px}
+.fact b{display:block;font-family:Fraunces,serif;font-size:34px;color:var(--acc);line-height:1.1}
+.fact .ref{font-size:13.5px;color:var(--mut);margin-top:6px}
+.warn{border-left:4px solid var(--acc);background:var(--card);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:20px}
+</style>
+<section id="datos"><div class="w">
+  <h2>Lo que el texto permite afirmar</h2>
+  <p class="mut">Cada cifra se calcula en vivo con los datos del gráfico.</p>
+  <div class="facts" id="facts"></div>
+  <style>
+  .chainw{margin-top:28px;background:var(--deep);color:#fff;border-radius:16px;padding:20px}
+  .chainw h3{font-size:clamp(22px,3vw,30px)}
+  #chainBox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+  .cn{background:#fff;color:#13201f;border-radius:12px;padding:10px 14px;border-left:8px solid var(--c)}
+  .cn b{display:block;font-family:Fraunces,serif;font-size:20px}.cn span{font-size:13px;color:#5b6967}
+  .ca{color:var(--acc);font-weight:700;font-size:14px}.ca::before{content:"→ "}
+  </style>
+  <div class="chainw"><h3>De Adán a José en muy pocas vidas</h3><p style="color:#cfe3e1;margin:0">La cadena más corta de personas cuyas vidas se tocaron. Según el texto, la historia del Edén pudo pasar de boca en boca con muy pocos eslabones.</p><div id="chainBox"></div></div>
+  <div class="warn"><b>Sobre el video:</b> "Adán habló con el papá de Noé" es una deducción. Génesis muestra que Adán y Lamec vivieron 56 años al mismo tiempo, pero ningún versículo dice que se conocieran o conversaran.</div>
+</div></section>
+
+<style>
+.ag{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:15px;padding:3px 0}
+.ag .bb{height:14px;border-radius:4px;background:var(--acc)}
+.ag small{color:var(--mut)}
+.agh{margin:22px 0 6px;font-weight:700}
+</style>
+<section id="edades"><div class="w">
+  <h2>Todas las edades que da la Biblia</h2>
+  <p class="mut">Edad al morir de cada persona cuya vida completa registra el texto. Las dos primeras listas van por generación: fíjate cómo la vida se acorta tras el diluvio. En los reyes se suma la edad al empezar a reinar y los años de reinado.</p>
+  <div id="ages"></div>
+</div></section>
+
+<style>
+#eras{background:var(--card)}
+.era{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.era svg{width:52px;height:52px}
+.era h3{margin:0}
+.era .d{color:var(--acc);font-weight:700;font-size:14px}
+</style>
+<section id="eras"><div class="w">
+  <h2>La historia completa en 12 etapas</h2>
+  <p class="mut small">Fechas a.C./d.C. aproximadas según la cronología conservadora más usada (basada en 1 Reyes 6:1). Los eruditos discrepan, sobre todo antes de David.</p>
+  <div id="eraList"></div>
+</div></section>
+
+<style>
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.bar2 input{flex:1 1 220px;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.bar2 select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.pc{background:var(--card);border-radius:14px;padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border:2px solid transparent;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%}.pc:hover{border-color:var(--acc)}.pc>span{display:block}.pc .e,.pc .r{display:block}
+.pc svg{width:44px;height:44px}
+.pc h3{font-size:18px;margin:0}
+.pc .e{font-size:13px;color:var(--mut)}
+.pc p{margin:6px 0 4px;font-size:15px}
+.pc .r{font-size:13.5px;font-weight:600;color:var(--acc)}
+.count{color:var(--mut);font-size:14px}
+</style>
+<section id="personajes"><div class="w">
+  <h2>Personajes de Génesis a Hechos</h2><p class="mut">Toca un personaje para leer su historia, por qué se le recuerda y sus versículos más conocidos.</p>
+  <div class="bar2">
+    <input id="q" type="search" placeholder="Buscar por nombre o tema (p. ej. profeta, rey, Pablo)" aria-label="Buscar personaje">
+    <select id="fe" aria-label="Filtrar por etapa"></select>
+    <span class="count" id="pcount"></span>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<style>
+#libros{background:var(--deep);color:#fff}
+#libros .mut{color:#cfe3e1}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.tabs button{border:1px solid #ffffff44;background:transparent;color:#fff;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:#0f3d3e}
+.sum{display:flex;flex-wrap:wrap;gap:28px;margin:8px 0 18px}
+.sum div b{display:block;font-family:Fraunces,serif;font-size:40px;line-height:1;color:var(--acc)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.bk{background:#ffffff12;border-radius:12px;padding:14px;border-top:4px solid var(--c)}
+.bk h3{font-size:18px;margin:0;display:flex;justify-content:space-between;gap:8px}
+.bk h3 small{font-family:"Source Sans 3",sans-serif;font-size:13px;color:#cfe3e1;font-weight:600}
+.bk .meta{font-size:13px;color:#cfe3e1}
+.bk p{margin:6px 0 0;font-size:15px}
+.bk .cb{height:5px;background:#ffffff1f;border-radius:3px;margin-top:10px}
+.bk .cb i{display:block;height:5px;border-radius:3px;background:var(--c)}
+</style>
+<section id="libros"><div class="w">
+  <h2>Los 66 libros</h2>
+  <p class="mut">Orden y nombres de la Reina-Valera 1960. Autor según la tradición; la barra muestra el número de capítulos frente a Salmos (150).</p>
+  <div class="sum" id="bsum"></div>
+  <div class="tabs" id="btabs"></div>
+  <div class="bgrid" id="bgrid"></div>
+</div></section>
+
+<style>
+#notas ol{padding-left:1.2em;max-width:75ch}
+#notas li{margin-bottom:10px}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<style>
+#records{background:var(--deep);color:#fff}
+#records .mut{color:#cfe3e1}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:18px}
+.rc{background:#ffffff12;border-radius:14px;padding:16px;border-top:4px solid var(--acc)}
+.rc .k{font-size:13.5px;color:#cfe3e1}.rc b{display:block;font-family:Fraunces,serif;font-size:28px;line-height:1.1;margin:4px 0}
+.rc .r{font-size:13.5px;color:var(--acc);font-weight:700;margin-top:6px}
+</style>
+<section id="records"><div class="w">
+  <h2>Récords de la Biblia</h2>
+  <p class="mut">Datos llamativos con su versículo para comprobarlos.</p>
+  <div class="rgrid" id="rgrid"></div>
+</div></section>
+
+<style>
+.qz{background:var(--card);border-radius:16px;padding:20px;max-width:720px}
+.qz .qn{color:var(--mut);font-size:14px}.qz h3{font-size:clamp(22px,3vw,28px);margin:6px 0 14px}
+.qo{display:grid;gap:8px}
+.qo button{text-align:left;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;cursor:pointer}
+.qo button.ok{border-color:#2e9e5b;background:#2e9e5b22}.qo button.no{border-color:var(--acc);background:#ff6b4a22}
+.qf{margin-top:12px;min-height:48px}.qb{display:flex;gap:10px;align-items:center;margin-top:10px}
+.qb button{min-height:44px;border-radius:10px;border:0;background:var(--deep);color:#fff;padding:0 16px;cursor:pointer}
+</style>
+<section id="quiz"><div class="w">
+  <h2>Pon a prueba lo que aprendiste</h2>
+  <div class="qz" id="qz"></div>
+</div></section>
+
+<section id="notas"><div class="w">
+  <h2>Cómo se verificó</h2>
+  <ol>
+    <li><b>Antediluvianos (Gn 5):</b> la edad al engendrar y la edad total de cada uno se toman del capítulo; la de Noé, de Gn 5:32, 7:6 y 9:29. El año de nacimiento resulta de sumar las edades de los padres.</li>
+    <li><b>El diluvio (año 1656):</b> Noé tenía 600 años (Gn 7:6) y nació en el año 1056. Matusalén murió ese mismo año (187 + 782 años = 969, Gn 5:25-27).</li>
+    <li><b>Sem (Gn 11:10):</b> tenía 100 años "dos años después del diluvio", así que nació en el 1558. Aunque Gn 5:32 lo nombra junto a Cam y Jafet cuando Noé tenía 500, esa frase no exige que fueran trillizos ni que Sem fuera el mayor.</li>
+    <li><b>Abram:</b> Gn 11:26 dice que Taré tenía 70 años cuando engendró a Abram, Nacor y Harán. Pero Taré murió a los 205 (Gn 11:32), y según Hch 7:4 Abram salió de Harán después de esa muerte, a los 75 (Gn 12:4). Eso sitúa su nacimiento cuando Taré tenía 130 años. Por eso el gráfico ofrece ambos años.</li>
+    <li><b>Isaac, Jacob y José:</b> Abraham tenía 100 años al nacer Isaac (Gn 21:5) y vivió 175 (Gn 25:7). Isaac tenía 60 al nacer Jacob (Gn 25:26) y vivió 180 (Gn 35:28). Jacob vivió 147 (Gn 47:28). José tenía 30 al presentarse ante Faraón (Gn 41:46); tras 7 años de abundancia y 2 de hambre (Gn 45:6), Jacob llega a Egipto con 130 (Gn 47:9). Por tanto, Jacob tenía 91 años cuando nació José, quien vivió 110 (Gn 50:26).</li>
+    <li><b>Versiones:</b> la Septuaginta griega da otras edades en Gn 5 y 11 y añade un segundo Cainán (Lc 3:36 lo menciona). La RVR1960 sigue el texto hebreo masorético, que es el usado aquí.</li>
+  </ol>
+</div></section>
+<style>
+#md{position:fixed;inset:0;z-index:20;background:#0009;display:flex;align-items:center;justify-content:center;padding:12px}
+#md[hidden]{display:none}
+.mbox{background:var(--bg);color:var(--ink);border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.mh{color:#fff;padding:22px 20px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.mh svg{width:56px;height:56px}.mh h2{margin:0;font-size:clamp(26px,5vw,36px)}.me{font-size:14px;opacity:.9}
+.mc{padding:4px 20px 8px}.mc h4{margin:18px 0 6px;font-size:13.5px;color:var(--mut);font-weight:700}
+.mc p{margin:0}.why{border-left:4px solid;padding-left:12px;font-weight:600;font-size:17px}
+.vl{list-style:none;padding:0;margin:0}.vl li{display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mf{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
+.mf button,.pbtn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+.mf button:disabled{opacity:.4}.mf #mclose{margin-left:auto;background:var(--deep);color:#fff;border:0}
+.pbtn{background:var(--deep);color:#fff;border:0;margin-top:10px;width:100%}
+</style>
+<div id="md" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"><div id="mbody"></div><div class="mf"><button id="mprev">← Anterior</button><button id="mnext">Siguiente →</button><button id="mclose">Cerrar</button></div></div></div>
+<footer><div class="w">Citas y referencias de la Santa Biblia Reina-Valera 1960, © Sociedades Bíblicas Unidas. Las descripciones son resúmenes propios; los versículos citados permiten comprobarlas.</div></footer>
+
+<script>
+{
+const P=[
+ ["Adán",null,0,930,"Gn 5:3-5"],["Set","Adán",130,912,"Gn 5:6-8"],["Enós","Set",105,905,"Gn 5:9-11"],["Cainán","Enós",90,910,"Gn 5:12-14"],["Mahalaleel","Cainán",70,895,"Gn 5:15-17"],["Jared","Mahalaleel",65,962,"Gn 5:18-20"],["Enoc","Jared",162,365,"Gn 5:21-24"],["Matusalén","Enoc",65,969,"Gn 5:25-27"],["Lamec","Matusalén",187,777,"Gn 5:28-31"],["Noé","Lamec",182,950,"Gn 5:28-32; 9:28-29"],
+ ["Sem","Noé",502,600,"Gn 11:10-11"],["Arfaxad","Sem",100,438,"Gn 11:12-13"],["Sala","Arfaxad",35,433,"Gn 11:14-15"],["Heber","Sala",30,464,"Gn 11:16-17"],["Peleg","Heber",34,239,"Gn 11:18-19"],["Reu","Peleg",30,239,"Gn 11:20-21"],["Serug","Reu",32,230,"Gn 11:22-23"],["Nacor","Serug",30,148,"Gn 11:24-25"],["Taré","Nacor",29,205,"Gn 11:24-32"],
+ ["Abraham","Taré",70,175,"Gn 11:26; 21:5; 25:7"],["Isaac","Abraham",100,180,"Gn 21:5; 35:28"],["Jacob","Isaac",60,147,"Gn 25:26; 47:28"],["José","Jacob",91,110,"Gn 41:46; 47:9; 50:26"]
+];
+const COL=["#e2463b","#f08a24","#f5d127","#58b94b","#4a52d6","#9b4fd0","#3d4bc4","#6cc04a","#f3e14a","#f2932e","#e5533f","#f0a53a","#ecd43a","#5fbd52","#4b6ad8","#8a55cf","#5560cc","#7bc655","#e8cf45","#ef8a33","#e0574a","#f1b13e","#63b9a8"];
+const FLOOD=1656;
+let abT=70,sel="Adán";
+const data=()=>{const m={};return P.map(([n,f,a,l,r],i)=>{const age=n==="Abraham"?abT:a;const b=f?m[f]+age:0;m[n]=b;return{n,f,age,l,r,b,d:b+l,c:COL[i]}})};
+const desc={"Enoc":"No murió: «desapareció, porque le llevó Dios» (Gn 5:24; He 11:5).","Noé":"Construyó el arca; tenía 600 años cuando vino el diluvio (Gn 7:6).","Matusalén":"El más longevo de la Biblia: 969 años. Murió el año del diluvio.","Peleg":"«En sus días fue repartida la tierra» (Gn 10:25).","Heber":"De su nombre se suele derivar «hebreo» (Gn 10:21).","Abraham":"Padre de la fe; Dios cambió su nombre de Abram a Abraham (Gn 17:5).","Jacob":"Dios le dio el nombre de Israel (Gn 32:28).","José":"Vendido por sus hermanos; llegó a gobernar Egipto (Gn 41:41).","Adán":"Primer hombre, formado del polvo de la tierra (Gn 2:7).","Sem":"Hijo de Noé; de él descienden los semitas (Gn 10:21-31)."};
+const chart=document.getElementById("chart"),panel=document.getElementById("panel");
+const MAX=2400,pct=x=>x/MAX*100;
+function draw(){
+ const D=data();
+ let h='<div class="axis">'+[0,400,800,1200,1600,2000,2400].map(x=>`<span style="left:${pct(x)}%">${x}</span>`).join('')+'</div><div style="position:relative">';
+ h+=`<div class="flood" style="left:calc(var(--lab) + (100% - var(--lab))*${FLOOD/MAX})"><b>Diluvio · ${FLOOD}</b></div>`;
+ h+=D.map(p=>`<div class="row${p.n===sel?' sel':''}" data-n="${p.n}" tabindex="0" role="button" aria-label="${p.n}, ${p.l} años"><div class="n">${p.n}</div><div class="t"><div class="bar" style="left:${pct(p.b)}%;width:${pct(p.l)}%;background:${p.c}"><span>${p.l}</span><i>${p.b}–${p.d}</i></div></div></div>`).join('');
+ chart.innerHTML=h+'<div class="yl" id="yl"></div></div>';
+ evBtns();upd();chain();
+ showPanel();facts();cmp();
+}
+function showPanel(){
+ const D=data(),p=D.find(x=>x.n===sel);
+ const co=D.filter(x=>x.n!==p.n&&Math.min(x.d,p.d)>Math.max(x.b,p.b)).map(x=>`<span class="chip">${x.n} · ${Math.min(x.d,p.d)-Math.max(x.b,p.b)}</span>`).join('');
+ panel.innerHTML=`<h3>${p.n}</h3><p class="small">${desc[p.n]||(p.f?`Hijo de ${p.f}.`:'')}</p><dl><dt>Nació</dt><dd>año ${p.b}</dd>${p.f?`<dt>Padre</dt><dd>${p.f}, con ${p.age} años</dd>`:''}<dt>Vivió</dt><dd>${p.l} años</dd><dt>${p.n==="Enoc"?"Trasladado":"Murió"}</dt><dd>año ${p.d}</dd><dt>Texto</dt><dd>${p.r}</dd></dl><div class="small mut">Contemporáneos (años compartidos):</div><div>${co}</div><button class="pbtn" id="pbtn">Ver la historia de ${p.n}</button>`;
+ const pb=document.getElementById("pbtn");pb.onclick=()=>{if(!window.openByName||!window.openByName(p.n))pb.textContent="Sin ficha detallada todavía"};
+}
+chart.addEventListener("click",e=>{const r=e.target.closest(".row");if(r){sel=r.dataset.n;draw()}});
+chart.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.n){e.preventDefault();sel=e.target.dataset.n;draw();chart.querySelector(`[data-n="${sel}"]`).focus()}});
+const yr=document.getElementById("yrng");
+function EVS(){const D=data(),g=n=>D.find(x=>x.n===n);return[["Muere Adán",g("Adán").d],["Enoc es llevado",g("Enoc").d],["Nace Noé",g("Noé").b],["Diluvio",FLOOD],["Muere Noé",g("Noé").d],["Nace Abram",g("Abraham").b],["Abram sale de Harán",g("Abraham").b+75],["Nace Isaac",g("Isaac").b],["Muere Abraham",g("Abraham").d],["Jacob entra en Egipto",g("Jacob").b+130],["Muere José",g("José").d]]}
+function evBtns(){document.getElementById("evs").innerHTML=EVS().map(e=>`<button data-y="${e[1]}" data-t="${e[0]}">${e[0]} · ${e[1]}</button>`).join('')}
+document.getElementById("evs").onclick=e=>{const b=e.target.closest("button");if(b){yr.value=b.dataset.y;upd(b.dataset.t)}};
+yr.oninput=()=>upd("");
+function upd(t){
+ const Y=+yr.value,D=data();
+ if(t===undefined){const m=EVS().find(e=>e[1]===Y);t=m?m[0]:""}
+ document.getElementById("yr").textContent=Y;
+ document.getElementById("evname").textContent=t||"";
+ const yl=document.getElementById("yl");if(yl)yl.style.left=`calc(var(--lab) + (100% - var(--lab))*${Y/MAX})`;
+ const A=D.filter(p=>p.b<=Y&&Y<p.d);
+ chart.querySelectorAll(".row").forEach(r=>{const p=D.find(x=>x.n===r.dataset.n);r.classList.toggle("off",!(p.b<=Y&&Y<p.d))});
+ document.getElementById("alive").innerHTML=A.length?`<b>${A.length} ${A.length>1?"personas vivas":"persona viva"}:</b> `+A.map(p=>`<span class="chip">${p.n}, ${Y-p.b} años</span>`).join(''):'<b>Nadie de esta lista vive en este año.</b>';
+}
+function chain(){
+ const D=data(),ov=(a,b)=>Math.min(a.d,b.d)-Math.max(a.b,b.b);
+ const s=D[0],t=D[D.length-1],prev={[s.n]:null},Q=[s];let found=false;
+ while(Q.length&&!found){const c=Q.shift();const nb=D.filter(x=>!(x.n in prev)&&ov(c,x)>0).sort((a,b)=>b.d-a.d);for(const x of nb){prev[x.n]=c;Q.push(x);if(x===t){found=true;break}}}
+ const P=[];let c=t;while(c){P.unshift(c);c=prev[c.n]}
+ document.getElementById("hsChain").textContent=P.length-1;
+ const el=document.getElementById("chainBox");if(!el)return;
+ el.innerHTML=P.map((p,i)=>`<div class="cn" style="--c:${p.c}"><b>${p.n}</b><span>${p.b}–${p.d}</span></div>`+(i<P.length-1?`<div class="ca">${ov(p,P[i+1])} años juntos</div>`:'')).join('');
+}
+const b1=document.getElementById("ab1948"),b2=document.getElementById("ab2008");
+b1.onclick=()=>{abT=70;b1.setAttribute("aria-pressed","true");b2.setAttribute("aria-pressed","false");draw()};
+b2.onclick=()=>{abT=130;b2.setAttribute("aria-pressed","true");b1.setAttribute("aria-pressed","false");draw()};
+const pa=document.getElementById("pa"),pb=document.getElementById("pb");
+pa.innerHTML=pb.innerHTML=P.map(p=>`<option>${p[0]}</option>`).join('');pa.value="Adán";pb.value="Lamec";
+pa.onchange=pb.onchange=cmp;
+function cmp(){
+ const D=data(),a=D.find(x=>x.n===pa.value),b=D.find(x=>x.n===pb.value);
+ const o=Math.max(0,Math.min(a.d,b.d)-Math.max(a.b,b.b));
+ document.getElementById("ov").textContent=o;
+ document.getElementById("ovt").innerHTML=o?`<b>años vividos a la vez</b><br>${a.n} (${a.b}–${a.d}) y ${b.n} (${b.b}–${b.d}) coincidieron del año ${Math.max(a.b,b.b)} al ${Math.min(a.d,b.d)}.`:`<b>No coincidieron</b><br>${a.n} (${a.b}–${a.d}) y ${b.n} (${b.b}–${b.d}).`;
+ const lo=Math.min(a.b,b.b),hi=Math.max(a.d,b.d),s=x=>(x-lo)/(hi-lo)*100;
+ document.getElementById("mini").innerHTML=`<div style="top:6px;left:${s(a.b)}%;width:${s(a.d)-s(a.b)}%;background:${a.c}"></div><div style="top:30px;left:${s(b.b)}%;width:${s(b.d)-s(b.b)}%;background:${b.c}"></div>`;
+}
+function facts(){
+ const D=data(),g=n=>D.find(x=>x.n===n),ov=(x,y)=>Math.max(0,Math.min(g(x).d,g(y).d)-Math.max(g(x).b,g(y).b));
+ const ab=g("Abraham");
+ const outl=D.filter(x=>x.b<ab.b&&x.d>ab.d).map(x=>x.n);
+ const F=[
+  [ov("Adán","Lamec"),"años coincidieron Adán y Lamec, el padre de Noé.","Gn 5:5, 5:25-28"],
+  [g("Matusalén").d,"es el año en que murió Matusalén: el mismo año del diluvio.","Gn 5:27; 7:6"],
+  [g("Enoc").d-g("Adán").d,"años después de la muerte de Adán, Enoc fue llevado por Dios.","Gn 5:5, 5:23-24"],
+  [ov("Noé","Abraham"),"años vivieron a la vez Noé y Abraham.","Gn 9:29; 11:26"],
+  [ov("Sem","Isaac"),"años compartieron Sem, hijo de Noé, e Isaac.","Gn 11:10-11; 21:5"],
+  [g("Peleg").d,"es el año en que murió Peleg, antes que su padre Heber, su abuelo Sala y Arfaxad.","Gn 11:12-19"],
+  [outl.length,outl.length?`antepasados de Abraham le sobrevivieron: ${outl.join(", ")}.`:"antepasados de Abraham le sobrevivieron con este cálculo.","Gn 11:10-17; 25:7"],
+  [g("Adán").d-g("Set").b,"años vivió Adán tras el nacimiento de Set; Génesis 5:4 añade que engendró más hijos e hijas.","Gn 5:3-4"],
+  [g("José").d,"es el año de la muerte de José, fin del libro de Génesis.","Gn 50:26"]
+ ];
+ document.getElementById("facts").innerHTML=F.map(f=>`<div class="fact"><b>${f[0]}</b>${f[1]}<div class="ref">${f[2]}</div></div>`).join('');
+}
+
+/* Iconos SVG */
+const S=(p,c)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="${c}"/>${p}</svg>`;
+const st='fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+const IC={
+ tree:c=>S(`<path ${st} d="M24 38V22M24 26l-6-5M24 24l6-6"/><circle cx="24" cy="15" r="8" ${st}/>`,c),
+ ark:c=>S(`<path ${st} d="M8 28h32l-5 8H13zM14 28v-7h20v7M20 21v-5h8v5"/>`,c),
+ tent:c=>S(`<path ${st} d="M8 36L24 12l16 24zM24 12v24M18 36l6-9 6 9"/>`,c),
+ sea:c=>S(`<path ${st} d="M8 18c4-3 8 3 12 0s8 3 12 0 6 1 8 0M8 30c4-3 8 3 12 0s8 3 12 0 6 1 8 0M24 10v28"/>`,c),
+ sword:c=>S(`<path ${st} d="M14 34l20-20M30 14h4v4M16 28l4 4M12 36l3-3"/>`,c),
+ crown:c=>S(`<path ${st} d="M10 32l2-16 7 7 5-10 5 10 7-7 2 16z"/>`,c),
+ scroll:c=>S(`<path ${st} d="M14 12h20v24H14zM14 12a3 3 0 0 0 0 6M34 36a3 3 0 0 0 0-6M19 20h10M19 25h10M19 30h6"/>`,c),
+ flame:c=>S(`<path ${st} d="M24 38c-6 0-9-4-9-9 0-6 6-8 6-15 4 3 5 6 5 9 2-2 3-4 3-6 3 3 4 7 4 12 0 5-3 9-9 9z"/>`,c),
+ temple:c=>S(`<path ${st} d="M10 18l14-7 14 7M12 18v16M20 18v16M28 18v16M36 18v16M9 36h30"/>`,c),
+ chain:c=>S(`<rect x="9" y="18" width="16" height="12" rx="6" ${st}/><rect x="23" y="18" width="16" height="12" rx="6" ${st}/>`,c),
+ cross:c=>S(`<path ${st} d="M24 9v30M16 18h16"/>`,c),
+ dove:c=>S(`<path ${st} d="M10 26c6 0 10-4 12-10 2 6 6 10 16 8-4 6-10 9-18 8l-6 4 2-6c-3 0-5-2-6-4z"/>`,c),
+ harp:c=>S(`<path ${st} d="M14 38V12c10 0 18 8 20 26zM19 16v20M24 19v17M29 25v11"/>`,c),
+ eye:c=>S(`<path ${st} d="M8 24s6-9 16-9 16 9 16 9-6 9-16 9S8 24 8 24z"/><circle cx="24" cy="24" r="4" ${st}/>`,c),
+ letter:c=>S(`<path ${st} d="M10 15h28v18H10zM10 15l14 11 14-11"/>`,c),
+ star:c=>S(`<path ${st} d="M24 9l4 10 10 1-8 7 3 11-9-6-9 6 3-11-8-7 10-1z"/>`,c)
+};
+
+/* Eras */
+const ERAS=[
+ ["tree","#2f7d6d","Creación y caída","Sin fecha datable","Creación, Edén, Caín y Abel, genealogía de Set.","Gn 1–5"],
+ ["ark","#3b6fb6","Diluvio y Babel","Año 1656 desde la creación","Noé y el arca, el pacto del arco iris, la torre de Babel.","Gn 6–11"],
+ ["tent","#c47a1e","Patriarcas","c. 2000–1800 a.C.","Abraham, Isaac, Jacob y José; promesa de tierra y descendencia.","Gn 12–50"],
+ ["sea","#1e7fa8","Egipto y Éxodo","c. 1876–1446 a.C.","Esclavitud, Moisés, plagas, Mar Rojo y Ley en el Sinaí.","Éx; Lv; Nm; Dt"],
+ ["sword","#a1432f","Conquista","c. 1406–1375 a.C.","Josué entra en Canaán y reparte la tierra.","Jos"],
+ ["harp","#7a5a2b","Jueces","c. 1375–1050 a.C.","Ciclo de pecado y liberación: Débora, Gedeón, Sansón; Rut.","Jue; Rt"],
+ ["crown","#b38b16","Reino unido","c. 1050–931 a.C.","Saúl, David y Salomón; el templo de Jerusalén.","1 S; 2 S; 1 R 1–11; Sal; Pr"],
+ ["flame","#c2412f","Reino dividido","931–586 a.C.","Israel (norte) cae ante Asiria en 722; Judá ante Babilonia en 586. Elías, Eliseo, Isaías.","1 R 12–2 R 25; profetas"],
+ ["chain","#5a4a8f","Exilio","586–538 a.C.","Judá en Babilonia; Daniel y Ezequiel.","Dn; Ez; Lm"],
+ ["temple","#2e7a4f","Retorno","538–c. 430 a.C.","Decreto de Ciro, templo reconstruido, muros de Jerusalén, Ester.","Esd; Neh; Est; Hag; Zac; Mal"],
+ ["cross","#c4462f","Vida de Jesús","c. 6/4 a.C.–30/33 d.C.","Nacimiento, ministerio, muerte y resurrección.","Mt; Mr; Lc; Jn"],
+ ["dove","#2b6fa8","Iglesia primitiva","c. 30–95 d.C.","Pentecostés, viajes de Pablo, cartas y Apocalipsis.","Hch–Ap"]
+];
+document.getElementById("eraList").innerHTML=ERAS.map(e=>`<div class="era">${IC[e[0]](e[1])}<div><div class="d">${e[3]}</div><h3>${e[2]}</h3><div>${e[4]} <span class="mut small">(${e[5]})</span></div></div></div>`).join('');
+
+/* Personajes: [nombre, etapa, icono, historia, por qué se le recuerda, [[ref, tema]], libros] */
+const PJ=[
+ ["Adán",0,"tree","Dios lo formó del polvo, le dio aliento de vida y lo puso en el Edén para labrarlo. Puso nombre a los animales. Desobedeció comiendo del árbol prohibido y fue expulsado del huerto. Vivió 930 años.","Primer hombre; por su desobediencia entró el pecado al mundo.",[["Gn 1:27","Dios crea al ser humano a su imagen"],["Gn 2:7","Formado del polvo con aliento de vida"],["Gn 3:19","Polvo eres y al polvo volverás"],["Ro 5:12","Por un hombre entró el pecado al mundo"],["1 Co 15:22","En Adán todos mueren; en Cristo todos serán vivificados"]],""],
+ ["Eva",0,"tree","Formada de una costilla de Adán como ayuda idónea. Engañada por la serpiente, comió del fruto y dio también a Adán. Madre de Caín, Abel y Set.","Primera mujer, «madre de todos los vivientes».",[["Gn 2:18","No es bueno que el hombre esté solo"],["Gn 3:15","La simiente de la mujer herirá a la serpiente"],["Gn 3:20","Adán la llama Eva"]],""],
+ ["Caín",0,"tree","Labrador, hijo mayor de Adán. Dios no miró con agrado su ofrenda; lleno de ira, mató a su hermano Abel. Fue condenado a vagar, con una señal para que nadie lo matara.","Primer homicida de la historia.",[["Gn 4:7","El pecado está a la puerta"],["Gn 4:9","¿Soy yo acaso guarda de mi hermano?"],["1 Jn 3:12","No como Caín, que era del maligno"]],""],
+ ["Abel",0,"tree","Pastor de ovejas. Ofreció de los primogénitos de su rebaño y Dios miró con agrado su ofrenda. Fue asesinado por Caín.","Primer mártir; ejemplo de ofrenda hecha con fe.",[["Gn 4:4","Dios mira con agrado a Abel y su ofrenda"],["Gn 4:10","La sangre de tu hermano clama desde la tierra"],["He 11:4","Por la fe ofreció más excelente sacrificio"]],""],
+ ["Set",0,"tree","Nació después de la muerte de Abel. En días de su hijo Enós se comenzó a invocar el nombre de Jehová. Vivió 912 años.","De su línea descienden Noé, Abraham y Jesús.",[["Gn 4:25-26","Nace Set; se invoca el nombre de Jehová"],["Gn 5:3","Engendrado a semejanza de Adán"],["Lc 3:38","En la genealogía de Jesús"]],""],
+ ["Enoc",0,"tree","Séptimo desde Adán. Caminó con Dios 300 años después de engendrar a Matusalén, y Dios se lo llevó sin que viera muerte. La carta de Judas cita una profecía suya.","Uno de los dos hombres de la Biblia que no murieron (el otro es Elías).",[["Gn 5:24","Caminó con Dios y desapareció, porque le llevó Dios"],["He 11:5","Fue traspuesto para no ver muerte"],["Jud 14-15","Profetizó la venida del Señor con sus santos"]],""],
+ ["Matusalén",0,"tree","Hijo de Enoc y abuelo de Noé. Según las edades de Génesis 5, murió el mismo año del diluvio.","El hombre más longevo de la Biblia: 969 años.",[["Gn 5:27","Todos los días de Matusalén: 969 años"]],""],
+ ["Lamec (padre de Noé)",0,"tree","Hijo de Matusalén. Al nacer Noé dijo que este los aliviaría del duro trabajo en la tierra maldita. Vivió 777 años. No es el Lamec de la línea de Caín (Gn 4:19-24).","Padre de Noé; coincidió 56 años con Adán.",[["Gn 5:28-29","Nombra a Noé esperando alivio"],["Gn 5:31","Vivió 777 años"]],""],
+ ["Noé",1,"ark","Hombre justo en una generación corrompida. Dios le mandó construir un arca para salvar a su familia y a los animales del diluvio. Después Dios hizo pacto con él con la señal del arco iris. Plantó una viña y se embriagó.","Salvado del diluvio por su fe y obediencia.",[["Gn 6:8","Noé halló gracia ante los ojos de Jehová"],["Gn 6:22","Hizo conforme a todo lo que Dios le mandó"],["Gn 9:13","El arco en las nubes, señal del pacto"],["He 11:7","Por la fe preparó el arca"],["Mt 24:37","Como en los días de Noé será la venida del Hijo del Hombre"]],""],
+ ["Sem",1,"ark","Hijo de Noé que, con Jafet, cubrió la desnudez de su padre y recibió su bendición. De él vienen los pueblos semitas, entre ellos los hebreos por Heber. Vivió 600 años.","Antepasado de Abraham y de Israel.",[["Gn 9:23,26","Cubre a su padre; «bendito Jehová el Dios de Sem»"],["Gn 11:10-11","Genealogía de Sem"]],""],
+ ["Cam",1,"ark","Hijo de Noé que vio la desnudez de su padre y lo contó a sus hermanos; Noé maldijo a Canaán, hijo de Cam. Padre de Cus, Mizraim (Egipto), Fut y Canaán.","Padre de los pueblos de Egipto y Canaán.",[["Gn 9:22-25","El episodio de la desnudez de Noé"],["Gn 10:6","Hijos de Cam"]],""],
+ ["Jafet",1,"ark","Hijo de Noé, bendecido junto a Sem. De él vienen los pueblos de las costas y del norte.","Padre de los pueblos de las costas.",[["Gn 9:27","Engrandezca Dios a Jafet"],["Gn 10:2-5","Descendientes de Jafet"]],""],
+ ["Nimrod",1,"crown","Bisnieto de Noé por Cam y Cus. Fue el primer poderoso en la tierra; su reino comenzó en Babel, en Sinar, y se extendió a Asiria, donde edificó Nínive.","«Vigoroso cazador delante de Jehová».",[["Gn 10:8-12","Nimrod y sus ciudades"],["Mi 5:6","Asiria, la tierra de Nimrod"]],""],
+ ["Taré",2,"tent","Padre de Abram, Nacor y Harán. Salió de Ur de los caldeos hacia Canaán, pero se quedó en Harán, donde murió a los 205 años. Josué recuerda que servía a otros dioses.","Padre de Abraham.",[["Gn 11:31-32","Sale de Ur y muere en Harán"],["Jos 24:2","Servía a dioses extraños"]],""],
+ ["Abraham",2,"tent","Dios lo llamó a dejar su tierra e ir a Canaán, prometiéndole hacerlo una gran nación. Creyó a Dios y le fue contado por justicia. A los 100 años tuvo a Isaac y estuvo dispuesto a ofrecerlo en Moriah, donde Dios proveyó un carnero. Vivió 175 años.","Padre de la fe y «amigo de Dios».",[["Gn 12:1-3","En ti serán benditas todas las familias de la tierra"],["Gn 15:6","Creyó a Jehová y le fue contado por justicia"],["Gn 22:8","Dios se proveerá de cordero"],["Gn 22:14","Jehová proveerá"],["Stg 2:23","Fue llamado amigo de Dios"],["Gá 3:7","Los que son de fe son hijos de Abraham"]],""],
+ ["Sara",2,"tent","Esposa de Abraham. Estéril durante años, dio a su sierva Agar a Abraham. Se rió al oír que tendría un hijo en su vejez, y a los 90 años dio a luz a Isaac. Murió a los 127 años en Hebrón.","Madre de Isaac y de la nación prometida.",[["Gn 18:14","¿Hay para Dios alguna cosa difícil?"],["Gn 21:6","Dios me ha hecho reír"],["He 11:11","Por la fe recibió fuerza para concebir"],["1 P 3:6","Obedecía a Abraham llamándole señor"]],""],
+ ["Agar",2,"tent","Sierva egipcia de Sara, madre de Ismael. Huyó al desierto y el ángel de Jehová la encontró; ella llamó a Dios «el que me ve». Más tarde fue despedida con su hijo, y Dios los salvó en el desierto.","Llamó a Dios «Tú eres Dios que ve».",[["Gn 16:13","Tú eres Dios que ve"],["Gn 21:17-19","Dios oye al muchacho y le muestra un pozo"],["Gá 4:24-25","Alegoría de los dos pactos"]],""],
+ ["Ismael",2,"tent","Hijo de Abraham y Agar. Dios prometió hacerlo una gran nación con doce príncipes. Junto a Isaac sepultó a Abraham. Vivió 137 años.","Padre de doce tribus del desierto.",[["Gn 16:11-12","Su nombre significa «Dios oye»"],["Gn 17:20","Doce príncipes engendrará"],["Gn 25:9","Isaac e Ismael sepultan a Abraham"]],""],
+ ["Lot",2,"tent","Sobrino de Abraham. Al separarse eligió la llanura del Jordán y terminó viviendo en Sodoma. Abraham lo rescató de unos reyes; luego dos ángeles lo sacaron antes de la destrucción de Sodoma. Su mujer miró atrás y quedó convertida en estatua de sal.","Rescatado de Sodoma; ejemplo de malas elecciones y de la misericordia de Dios.",[["Gn 13:10-11","Escoge la llanura del Jordán"],["Gn 19:26","La mujer de Lot, estatua de sal"],["Lc 17:32","Acordaos de la mujer de Lot"],["2 P 2:7","Lot, justo abrumado por los malvados"]],""],
+ ["Melquisedec",2,"crown","Rey de Salem y sacerdote del Dios Altísimo. Salió con pan y vino al encuentro de Abram, lo bendijo y recibió de él los diezmos.","Figura del sacerdocio eterno de Cristo.",[["Gn 14:18-20","Pan, vino, bendición y diezmos"],["Sal 110:4","Sacerdote para siempre según el orden de Melquisedec"],["He 7:1-3","Hecho semejante al Hijo de Dios"]],""],
+ ["Isaac",2,"tent","Hijo prometido de Abraham y Sara. Fue atado sobre el altar en Moriah hasta que Dios proveyó un carnero. Se casó con Rebeca a los 40 años y fue padre de Esaú y Jacob. Ya ciego, bendijo a Jacob creyendo que era Esaú. Vivió 180 años.","El hijo de la promesa.",[["Gn 21:12","En Isaac te será llamada descendencia"],["Gn 22:2","Toma ahora tu hijo, tu único, Isaac"],["Gn 24:67","Amó a Rebeca"],["He 11:20","Por la fe bendijo a Jacob y a Esaú"]],""],
+ ["Rebeca",2,"tent","El siervo de Abraham la encontró junto a un pozo y ella aceptó ir a casarse con Isaac. Tras 20 años estéril tuvo mellizos; Dios le dijo que el mayor serviría al menor. Ayudó a Jacob a obtener la bendición de Isaac.","Esposa de Isaac y madre de Jacob.",[["Gn 24:58","Sí, iré"],["Gn 25:23","Dos naciones hay en tu seno"],["Gn 27:13","Sobre mí sea tu maldición, hijo mío"]],""],
+ ["Labán",2,"tent","Hermano de Rebeca, en Harán. Hizo trabajar a Jacob 14 años por sus hijas, dándole primero a Lea con engaño. Cambió su salario diez veces; al final hizo pacto con él en Mizpa.","El suegro que engañó a Jacob.",[["Gn 29:25","¿Por qué me has engañado?"],["Gn 31:7","Me ha cambiado el salario diez veces"],["Gn 31:49","Atalaye Jehová entre tú y yo"]],""],
+ ["Esaú",2,"tent","Hijo mayor de Isaac, cazador. Vendió su primogenitura a Jacob por un guiso y después perdió la bendición. Juró matar a Jacob, pero años más tarde lo recibió con abrazos. Padre de los edomitas.","Vendió su primogenitura por un plato de comida.",[["Gn 25:34","Menospreció Esaú la primogenitura"],["Gn 33:4","Corrió a su encuentro y lo abrazó"],["He 12:16-17","Profano que vendió su primogenitura"],["Ro 9:13","A Jacob amé, mas a Esaú aborrecí"]],""],
+ ["Jacob (Israel)",2,"tent","Hijo menor de Isaac. Obtuvo la primogenitura y la bendición de su hermano. Huyendo, soñó en Bet-el con una escalera al cielo. Sirvió 20 años a Labán y tuvo doce hijos. Luchó con un varón en Peniel y Dios le llamó Israel. Murió en Egipto a los 147 años.","Padre de las doce tribus de Israel.",[["Gn 28:12-16","La escalera; «Jehová está en este lugar»"],["Gn 32:26","No te dejaré, si no me bendices"],["Gn 32:28","No se dirá más tu nombre Jacob, sino Israel"],["Gn 47:9","Pocos y malos han sido los días de mi vida"],["Gn 49","Bendice a sus doce hijos"]],""],
+ ["Raquel",2,"tent","Hija menor de Labán, amada por Jacob, que trabajó 14 años por ella. Fue estéril mucho tiempo y luego dio a luz a José. Murió al dar a luz a Benjamín, camino a Belén.","Esposa amada de Jacob, madre de José y Benjamín.",[["Gn 29:20","Siete años le parecieron como pocos días"],["Gn 30:22-24","Dios se acuerda de Raquel; nace José"],["Gn 35:18-19","Muere camino a Efrata"],["Jer 31:15; Mt 2:18","Raquel que llora a sus hijos"]],""],
+ ["Lea",2,"tent","Hija mayor de Labán, dada a Jacob con engaño. Aunque menos amada, Dios le dio hijos: Rubén, Simeón, Leví, Judá, Isacar, Zabulón y una hija, Dina. Fue sepultada en la cueva de Macpela.","Madre de Leví (sacerdotes) y de Judá (reyes).",[["Gn 29:31","Vio Jehová que Lea era menospreciada"],["Gn 29:35","Esta vez alabaré a Jehová: Judá"],["Gn 49:31","Allí sepulté yo a Lea"]],""],
+ ["Rubén",2,"tent","Primogénito de Jacob. Intentó salvar a José del pozo, pero perdió la primogenitura por acostarse con Bilha, concubina de su padre.","El primogénito que perdió su derecho.",[["Gn 37:21-22","No lo matemos"],["Gn 49:3-4","Impetuoso como las aguas, no serás el principal"],["1 Cr 5:1","Su primogenitura fue dada a los hijos de José"]],""],
+ ["Leví",2,"tent","Tercer hijo de Jacob y Lea. Con Simeón vengó a su hermana Dina matando a los hombres de Siquem. Su tribu fue apartada para el servicio del tabernáculo; de él descienden Moisés y Aarón. Vivió 137 años.","Padre de la tribu sacerdotal.",[["Gn 34:25","Simeón y Leví atacan Siquem"],["Éx 6:16","Vivió 137 años"],["Nm 3:12","Los levitas serán míos"]],""],
+ ["Judá",2,"tent","Cuarto hijo de Jacob. Propuso vender a José en vez de matarlo. Tuvo hijos con su nuera Tamar. En Egipto se ofreció como esclavo en lugar de Benjamín. Jacob le profetizó el cetro real.","De su tribu vinieron David y Jesús, «el León de la tribu de Judá».",[["Gn 37:26-27","¿Qué provecho hay en que matemos a nuestro hermano?"],["Gn 44:33","Quede ahora tu siervo en lugar del joven"],["Gn 49:10","No será quitado el cetro de Judá"],["Ap 5:5","El León de la tribu de Judá ha vencido"]],""],
+ ["Tamar (nuera de Judá)",2,"tent","Viuda de dos hijos de Judá. Como no le dieron al tercero, se disfrazó y concibió de Judá a Fares y Zara. Judá reconoció que ella era más justa que él.","Antepasada de David y de Jesús.",[["Gn 38:26","Más justa es ella que yo"],["Mt 1:3","En la genealogía de Jesús"]],""],
+ ["José",2,"tent","Hijo amado de Jacob, con una túnica de colores y sueños de grandeza. Sus hermanos lo vendieron como esclavo a Egipto. Fiel en casa de Potifar, fue encarcelado injustamente. Interpretó los sueños de Faraón y llegó a gobernar Egipto, salvando a su familia del hambre. Vivió 110 años.","Perdonó a sus hermanos y vio la mano de Dios en su sufrimiento.",[["Gn 39:2","Jehová estaba con José"],["Gn 39:9","¿Cómo haría yo este grande mal, y pecaría contra Dios?"],["Gn 41:16","No está en mí; Dios será el que dé respuesta"],["Gn 45:5","Para preservación de vida me envió Dios"],["Gn 50:20","Vosotros pensasteis mal, mas Dios lo encaminó a bien"]],""],
+ ["Benjamín",2,"tent","Hijo menor de Jacob y Raquel. José puso a prueba a sus hermanos escondiendo su copa en el costal de Benjamín. De su tribu salieron el rey Saúl y el apóstol Pablo.","El menor y más protegido de los doce.",[["Gn 35:18","Benoni, «hijo de mi dolor»; Benjamín, «hijo de la mano derecha»"],["Gn 44:12","La copa hallada en su costal"],["Fil 3:5","Pablo, de la tribu de Benjamín"]],""],
+ ["Job",2,"scroll","Hombre perfecto y recto de Uz. Satanás obtuvo permiso para probarlo: perdió sus bienes, sus hijos y su salud. Discutió con tres amigos que lo culpaban, y Dios le respondió desde un torbellino. Al final fue restaurado con el doble.","Modelo de paciencia en el sufrimiento.",[["Job 1:21","Jehová dio, y Jehová quitó; sea el nombre de Jehová bendito"],["Job 2:10","¿Recibiremos de Dios el bien, y el mal no?"],["Job 19:25","Yo sé que mi Redentor vive"],["Job 42:5","De oídas te había oído; mas ahora mis ojos te ven"],["Stg 5:11","Habéis oído de la paciencia de Job"]],"Job (lleva su nombre; autor anónimo)"],
+ ["Moisés",3,"sea","Nació cuando Faraón mandaba matar a los niños hebreos; lo pusieron en una arquilla en el Nilo y lo crió la hija de Faraón. Huyó a Madián tras matar a un egipcio. A los 80 años Dios le habló desde la zarza ardiente y lo envió a liberar a Israel. Tras las diez plagas cruzó el Mar Rojo, recibió la Ley en el Sinaí y guió al pueblo 40 años. Murió a los 120, después de ver la tierra prometida desde el monte Nebo.","Libertador y legislador de Israel.",[["Éx 3:14","YO SOY EL QUE SOY"],["Éx 14:13-14","Estad firmes, y ved la salvación que Jehová hará"],["Éx 20:1-17","Los Diez Mandamientos"],["Nm 12:3","Era muy manso, más que todos los hombres"],["Dt 6:4-5","Oye, Israel: Jehová uno es; amarás a Jehová tu Dios"],["Dt 34:10","Nunca más se levantó profeta como Moisés"]],"Génesis a Deuteronomio (tradición); Salmo 90"],
+ ["Aarón",3,"sea","Hermano mayor de Moisés y su portavoz ante Faraón. Fue ungido primer sumo sacerdote. Hizo el becerro de oro mientras Moisés estaba en el monte. Su vara floreció como señal de elección. Murió en el monte Hor a los 123 años.","Primer sumo sacerdote de Israel.",[["Éx 4:14-16","Él hablará por ti al pueblo"],["Éx 32:4","El becerro de oro"],["Nm 6:24-26","La bendición sacerdotal: Jehová te bendiga y te guarde"],["Nm 17:8","La vara de Aarón reverdeció"]],""],
+ ["María (hermana de Moisés)",3,"sea","Hermana de Moisés y Aarón; su hermana vigiló la arquilla en el Nilo (Éx 2 no da su nombre). Como profetisa dirigió el canto de las mujeres tras cruzar el mar. Murmuró contra Moisés y quedó leprosa siete días.","Profetisa que cantó la victoria del Mar Rojo.",[["Éx 2:4-8","La hermana vigila al niño"],["Éx 15:20-21","Cantad a Jehová, porque en extremo se ha engrandecido"],["Nm 12:10","Quedó leprosa"],["Mi 6:4","Envié delante de ti a Moisés, a Aarón y a María"]],""],
+ ["Faraón del Éxodo",3,"crown","Rey de Egipto que se negó a dejar ir a Israel. Endureció su corazón durante las plagas; tras la muerte de los primogénitos los dejó salir, pero los persiguió y su ejército se ahogó en el mar.","Símbolo del corazón endurecido.",[["Éx 5:2","¿Quién es Jehová, para que yo oiga su voz?"],["Éx 9:16","Para mostrar en ti mi poder"],["Éx 14:28","Las aguas cubrieron a todo el ejército"]],""],
+ ["Jetro",3,"sea","Sacerdote de Madián y suegro de Moisés. Al verlo juzgar al pueblo desde la mañana hasta la tarde, le aconsejó nombrar jefes de mil, de cien, de cincuenta y de diez.","Dio a Moisés el consejo de delegar.",[["Éx 3:1","Moisés apacentaba las ovejas de Jetro"],["Éx 18:17-23","No está bien lo que haces"]],""],
+ ["Coré",3,"sea","Levita que se rebeló con Datán y Abiram contra Moisés y Aarón. La tierra se abrió y los tragó.","Ejemplo de rebelión contra la autoridad dada por Dios.",[["Nm 16:3","¡Basta ya de vosotros!"],["Nm 16:32","Abrió la tierra su boca"],["Jud 11","Perecieron en la contradicción de Coré"]],""],
+ ["Balaam",3,"eye","Adivino contratado por Balac, rey de Moab, para maldecir a Israel. Su asna vio al ángel y habló. Dios convirtió sus maldiciones en bendiciones. Después aconsejó hacer caer a Israel en idolatría.","El profeta que amó el premio de la maldad.",[["Nm 22:28","Jehová abrió la boca al asna"],["Nm 23:19","Dios no es hombre, para que mienta"],["Nm 24:17","Saldrá estrella de Jacob"],["2 P 2:15","Amó el premio de la maldad"]],""],
+ ["Finees",3,"sea","Nieto de Aarón. Detuvo una mortandad en Sitim al dar muerte a un israelita y a una madianita en pleno pecado; Dios le dio un pacto de sacerdocio perpetuo.","Celoso por el honor de Dios.",[["Nm 25:11-13","Pacto de sacerdocio perpetuo"],["Sal 106:30-31","Se levantó Finees e hizo juicio"]],""],
+ ["Bezaleel",3,"temple","Artesano de la tribu de Judá a quien Dios llenó de su Espíritu para trabajar oro, plata, bronce, piedras y madera. Construyó el tabernáculo y el arca del pacto.","Artesano lleno del Espíritu de Dios.",[["Éx 31:2-5","Lo he llenado del Espíritu de Dios, en sabiduría"],["Éx 37:1","Hizo también Bezaleel el arca"]],""],
+ ["Josué",4,"sword","Ayudante de Moisés y uno de los dos espías fieles. Lo sucedió, cruzó el Jordán en seco, conquistó Jericó cuando cayeron sus muros y dirigió la conquista de Canaán. En la batalla de Gabaón el sol se detuvo. Murió a los 110 años.","Conquistador de la tierra prometida.",[["Jos 1:8","Nunca se apartará de tu boca este libro de la ley"],["Jos 1:9","Esfuérzate y sé valiente"],["Jos 6:20","El muro se derrumbó"],["Jos 10:13","El sol se detuvo"],["Jos 24:15","Yo y mi casa serviremos a Jehová"]],"Josué (tradición)"],
+ ["Caleb",4,"sword","Espía de Judá que, con Josué, animó al pueblo a conquistar Canaán. Fueron los únicos de su generación que entraron. A los 85 años pidió el monte de Hebrón y lo conquistó.","Siguió a Jehová con integridad.",[["Nm 13:30","Subamos luego, porque más podremos nosotros que ellos"],["Nm 14:24","Hubo en él otro espíritu"],["Jos 14:10-12","Dame, pues, ahora este monte"]],""],
+ ["Rahab",4,"sword","Ramera de Jericó que escondió a los dos espías israelitas y los ayudó a escapar. Con un cordón de grana en su ventana, ella y su familia se salvaron. Fue madre de Booz.","Su fe la puso en el linaje de Jesús.",[["Jos 2:11","Jehová vuestro Dios es Dios arriba en los cielos"],["Jos 2:18","El cordón de grana"],["He 11:31","Por la fe Rahab la ramera no pereció"],["Stg 2:25","Justificada por obras"],["Mt 1:5","Salmón engendró de Rahab a Booz"]],""],
+ ["Acán",4,"sword","Tomó en Jericó un manto, plata y oro consagrados a Dios. Por eso Israel fue derrotado en Hai; fue descubierto y apedreado en el valle de Acor.","Su pecado oculto trajo derrota a todo el pueblo.",[["Jos 7:1","Los hijos de Israel cometieron prevaricación"],["Jos 7:21","Lo codicié y lo tomé"]],""],
+ ["Otoniel",5,"harp","Sobrino de Caleb y primer juez de Israel. El Espíritu de Jehová vino sobre él y libró a Israel de Cusan-risataim; la tierra reposó 40 años.","Primer juez de Israel.",[["Jue 3:9-11","Jehová levantó un libertador"]],""],
+ ["Aod",5,"harp","Juez zurdo de Benjamín que mató a Eglón, rey de Moab, con un puñal escondido. La tierra reposó 80 años.","El juez zurdo.",[["Jue 3:15-30","Libra a Israel de Moab"]],""],
+ ["Débora",5,"harp","Profetisa que juzgaba a Israel bajo una palmera. Llamó a Barac a pelear contra Sísara, jefe del ejército de Jabín, y le anunció que la honra sería para una mujer. Tras la victoria compuso un cántico.","Única mujer juez de Israel.",[["Jue 4:4-5","Juzgaba debajo de la palmera de Débora"],["Jue 4:9","En mano de mujer venderá Jehová a Sísara"],["Jue 5:31","Los que te aman sean como el sol"]],""],
+ ["Jael",5,"harp","Mujer de Heber ceneo. Recibió en su tienda a Sísara cuando huía y le dio muerte con una estaca mientras dormía.","Cumplió la palabra de Débora.",[["Jue 4:21","La estaca en las sienes"],["Jue 5:24","Bendita sea entre las mujeres Jael"]],""],
+ ["Gedeón",5,"harp","Sacudía trigo a escondidas cuando el ángel lo llamó «varón esforzado». Derribó el altar de Baal, pidió señales con un vellón y venció a Madián con solo 300 hombres armados con trompetas, cántaros y teas. Rechazó ser rey.","Dios venció con pocos para que Israel no se gloriara.",[["Jue 6:12","Jehová está contigo, varón esforzado y valiente"],["Jue 6:37-40","La señal del vellón"],["Jue 7:2","No sea que se alabe Israel contra mí"],["Jue 7:20","¡Por la espada de Jehová y de Gedeón!"],["Jue 8:23","Jehová señoreará sobre vosotros"]],""],
+ ["Jefté",5,"harp","Hijo de una ramera, expulsado por sus hermanos y llamado después a pelear contra Amón. Hizo un voto precipitado y, al volver victorioso, salió a recibirlo su única hija.","Ejemplo de voto imprudente.",[["Jue 11:30-31","El voto de Jefté"],["Jue 11:35","Le he dado palabra a Jehová"],["He 11:32","Nombrado entre los héroes de la fe"]],""],
+ ["Sansón",5,"harp","Nazareo desde el vientre, con fuerza extraordinaria ligada a su voto. Mató un león, derrotó a filisteos con una quijada de asno y arrancó las puertas de Gaza. Dalila le sacó su secreto y le cortaron el pelo. Ciego y preso, derribó el templo de Dagón y murió junto a los filisteos.","El hombre más fuerte de la Biblia.",[["Jue 13:5","Nazareo a Dios desde su nacimiento"],["Jue 15:16","Con la quijada de un asno"],["Jue 16:17","Si fuere rapado, mi fuerza se apartará"],["Jue 16:28","Fortaléceme, te ruego, solamente esta vez"]],""],
+ ["Dalila",5,"harp","Mujer del valle de Sorec. Los príncipes filisteos le pagaron para descubrir el secreto de la fuerza de Sansón; tras tres engaños, él se lo reveló.","Entregó a Sansón por dinero.",[["Jue 16:4-6","Los filisteos la sobornan"],["Jue 16:19","Lo hizo dormir y le rapó"]],""],
+ ["Rut",5,"harp","Moabita, viuda de un hijo de Noemí. Decidió quedarse con su suegra y adoptar a su Dios. En Belén espigó en el campo de Booz, quien la redimió y se casó con ella. Fue bisabuela del rey David.","Ejemplo de lealtad; antepasada de Jesús.",[["Rt 1:16","Tu pueblo será mi pueblo, y tu Dios mi Dios"],["Rt 2:12","Bajo cuyas alas has venido a refugiarte"],["Rt 4:17","Obed, padre de Isaí, padre de David"],["Mt 1:5","Booz engendró de Rut a Obed"]],"Rut (lleva su nombre)"],
+ ["Noemí",5,"harp","Mujer de Belén que emigró a Moab y perdió a su esposo y a sus dos hijos. Volvió amargada pidiendo que la llamaran Mara, pero vio a Rut casada con Booz y tuvo en brazos a su nieto Obed.","De la amargura a la restauración.",[["Rt 1:20","No me llaméis Noemí, sino llamadme Mara"],["Rt 4:14-16","Loado sea Jehová"]],""],
+ ["Booz",5,"harp","Hombre rico de Belén, pariente de Elimelec. Trató a Rut con bondad y actuó como pariente redentor: compró la heredad y se casó con ella.","Figura de Cristo como redentor.",[["Rt 2:4","Jehová sea con vosotros"],["Rt 3:11","Todos saben que eres mujer virtuosa"],["Rt 4:9-10","Tomo por mi mujer a Rut"]],""],
+ ["Elí",6,"temple","Sumo sacerdote y juez en Silo durante 40 años. Crió al niño Samuel, pero no corrigió a sus hijos Ofni y Finees, que profanaban las ofrendas. Al saber que el arca había sido capturada, cayó y murió a los 98 años.","Sacerdote que no disciplinó a sus hijos.",[["1 S 2:29","Has honrado a tus hijos más que a mí"],["1 S 3:9","Habla, Jehová, porque tu siervo oye"],["1 S 4:18","Cayó hacia atrás y murió"]],""],
+ ["Ana (madre de Samuel)",6,"temple","Estéril y afligida, oró en Silo con tal intensidad que Elí pensó que estaba ebria. Prometió dedicar su hijo a Jehová; dio a luz a Samuel y lo llevó al tabernáculo. Su cántico se parece mucho al de María en Lucas 1.","Mujer de oración, madre de Samuel.",[["1 S 1:11","Si dieres a tu sierva un hijo varón"],["1 S 1:27-28","Por este niño oraba"],["1 S 2:2","No hay santo como Jehová"]],""],
+ ["Samuel",6,"scroll","Hijo de Ana, criado en el tabernáculo. Dios lo llamó de niño durante la noche. Fue profeta, sacerdote y último juez. Ungió a Saúl como primer rey y, tras su rechazo, a David.","Profeta del paso de los jueces a los reyes.",[["1 S 3:10","Habla, porque tu siervo oye"],["1 S 7:12","Eben-ezer: hasta aquí nos ayudó Jehová"],["1 S 15:22","Obedecer es mejor que los sacrificios"],["1 S 16:7","Jehová mira el corazón"]],"1 Samuel (tradición, en parte)"],
+ ["Saúl",6,"crown","Benjamita alto y apuesto, ungido primer rey de Israel. Venció a los amonitas, pero desobedeció al ofrecer sacrificio y al perdonar a Agag. Dios lo rechazó. Persiguió a David por celos y consultó a una adivina en Endor. Murió en el monte Gilboa.","El primer rey, rechazado por desobedecer.",[["1 S 10:1","Samuel lo unge"],["1 S 15:23","Por cuanto tú desechaste la palabra de Jehová"],["1 S 18:7","Saúl hirió a sus miles, y David a sus diez miles"],["2 S 1:19","¡Cómo han caído los valientes!"]],""],
+ ["Jonatán",6,"crown","Hijo de Saúl y valiente guerrero que atacó con su escudero un puesto filisteo. Hizo pacto de amistad con David y lo protegió de su padre. Murió con Saúl en Gilboa.","Modelo de amistad leal.",[["1 S 14:6","No es difícil para Jehová salvar con muchos o con pocos"],["1 S 18:1","Lo amó Jonatán como a sí mismo"],["2 S 1:26","Más maravilloso me fue tu amor"]],""],
+ ["David",6,"crown","Pastor, hijo menor de Isaí, ungido por Samuel. Venció al gigante Goliat con una honda. Huyó de Saúl durante años sin hacerle daño. Fue rey en Hebrón y luego en Jerusalén, llevó allí el arca y recibió la promesa de un reino eterno. Pecó con Betsabé e hizo matar a Urías; luego se arrepintió. Reinó 40 años y escribió muchos salmos.","Varón conforme al corazón de Dios; antepasado del Mesías.",[["1 S 17:45","Yo vengo a ti en el nombre de Jehová de los ejércitos"],["2 S 7:16","Tu trono será estable eternamente"],["Sal 23:1","Jehová es mi pastor; nada me faltará"],["Sal 51:10","Crea en mí, oh Dios, un corazón limpio"],["Hch 13:22","Varón conforme a mi corazón"]],"Salmos (73 llevan su nombre)"],
+ ["Goliat",6,"sword","Gigante filisteo de Gat, de seis codos y un palmo. Desafió a Israel durante 40 días hasta que David lo derribó con una piedra y le cortó la cabeza con su propia espada.","El gigante vencido por un joven con fe.",[["1 S 17:4","Su altura: seis codos y un palmo"],["1 S 17:49-50","La piedra en la frente"]],""],
+ ["Mical",6,"crown","Hija de Saúl y esposa de David. Lo ayudó a escapar descolgándolo por una ventana. Después lo menospreció cuando danzaba ante el arca, y no tuvo hijos.","Salvó a David pero despreció su alabanza.",[["1 S 19:12","Descolgó a David por una ventana"],["2 S 6:16","Lo menospreció en su corazón"]],""],
+ ["Abigail",6,"crown","Esposa de Nabal, hombre insensato que insultó a David. Ella salió a su encuentro con provisiones y evitó que David derramara sangre. Tras la muerte de Nabal, David la tomó por esposa.","Mujer prudente que evitó una matanza.",[["1 S 25:3","De buen entendimiento y de hermosa apariencia"],["1 S 25:32-33","Bendito sea tu razonamiento"]],""],
+ ["Joab",6,"sword","Sobrino de David y jefe de su ejército. Fue el primero en subir a Jerusalén; mató a Abner, a Amasa y a Absalón contra la orden del rey. Apoyó a Adonías y Salomón lo mandó ejecutar.","General leal pero violento.",[["1 Cr 11:6","Joab subió el primero"],["2 S 18:14","Clavó dardos en el corazón de Absalón"],["1 R 2:5-6","David pide a Salomón que actúe según su sabiduría"]],""],
+ ["Absalón",6,"crown","Hijo de David, famoso por su belleza y su cabello. Mató a su hermano Amnón por haber violentado a Tamar, ganó el corazón del pueblo y se rebeló contra su padre. Al huir, su cabeza quedó trabada en una encina y Joab lo mató.","El hijo rebelde que David lloró.",[["2 S 15:6","Robaba Absalón el corazón de los de Israel"],["2 S 18:9","Quedó suspendido entre el cielo y la tierra"],["2 S 18:33","¡Hijo mío Absalón! ¡Quién me diera que muriera yo en lugar de ti!"]],""],
+ ["Betsabé",6,"crown","Mujer de Urías heteo. David la vio bañándose, se acostó con ella y, al quedar embarazada, hizo matar a Urías. Su primer hijo murió; después tuvo a Salomón, a quien aseguró el trono.","Madre del rey Salomón; está en la genealogía de Jesús.",[["2 S 11:2-4","David la ve y la toma"],["2 S 12:24","Nace Salomón, y Jehová lo amó"],["1 R 1:30","Salomón reinará después de mí"],["Mt 1:6","La que fue mujer de Urías"]],""],
+ ["Urías heteo",6,"sword","Uno de los valientes de David. Se negó a ir a su casa mientras el arca y el ejército estaban en campaña. David lo envió al frente con una carta que ordenaba su muerte.","Soldado íntegro, víctima del pecado de David.",[["2 S 11:11","¿Había yo de entrar en mi casa?"],["2 S 11:15","Poned a Urías al frente, en lo más recio de la batalla"]],""],
+ ["Natán",6,"scroll","Profeta de la corte de David. Le comunicó el pacto eterno de Dios y, tras el pecado con Betsabé, lo confrontó con la parábola de la corderita. Ayudó a que Salomón llegara al trono.","El profeta que dijo al rey: «Tú eres aquel hombre».",[["2 S 7:12-13","Afirmaré para siempre el trono de su reino"],["2 S 12:7","Tú eres aquel hombre"]],""],
+ ["Mefi-boset",6,"crown","Hijo de Jonatán, lisiado de los pies desde niño. David, por amor a Jonatán, le devolvió las tierras de Saúl y lo sentó siempre a su mesa.","Ejemplo de gracia inmerecida.",[["2 S 4:4","Lisiado de los pies"],["2 S 9:7","Tú comerás siempre a mi mesa"]],""],
+ ["Salomón",6,"temple","Hijo de David y Betsabé. Pidió a Dios sabiduría en lugar de riquezas y recibió ambas. Construyó el templo de Jerusalén en siete años y su fama atrajo a la reina de Sabá. Tuvo 700 mujeres y 300 concubinas que inclinaron su corazón a otros dioses; por eso el reino se dividió tras su muerte.","El rey más sabio y rico de Israel.",[["1 R 3:9","Da, pues, a tu siervo corazón entendido"],["1 R 3:16-28","El juicio de las dos madres"],["1 R 8:27","Los cielos de los cielos no te pueden contener"],["Pr 1:7","El principio de la sabiduría es el temor de Jehová"],["Ec 12:13","Teme a Dios, y guarda sus mandamientos"]],"Proverbios, Eclesiastés, Cantares (tradición)"],
+ ["Reina de Sabá",6,"crown","Viajó desde Sabá con oro, especias y piedras preciosas para probar a Salomón con preguntas difíciles. Quedó asombrada y bendijo al Dios de Israel.","Reconoció la sabiduría que Dios dio a Salomón.",[["1 R 10:7","Ni aun se me dijo la mitad"],["Mt 12:42","La reina del Sur se levantará en el juicio"]],""],
+ ["Asaf",6,"harp","Levita músico nombrado por David para dirigir la alabanza ante el arca. Doce salmos llevan su nombre (Sal 50 y 73–83).","Autor de salmos y director de alabanza.",[["1 Cr 16:5","Asaf, el primero"],["Sal 73:26","Mi porción es Dios para siempre"]],"Salmos 50 y 73–83"],
+ ["Roboam",7,"crown","Hijo de Salomón. Rechazó el consejo de los ancianos y prometió un yugo más pesado; diez tribus se separaron y solo reinó sobre Judá y Benjamín.","Su dureza dividió el reino.",[["1 R 12:14","Mi padre os castigó con azotes, mas yo os castigaré con escorpiones"]],""],
+ ["Jeroboam",7,"crown","Siervo de Salomón a quien el profeta Ahías anunció que reinaría sobre diez tribus. Fue el primer rey del reino del norte e hizo dos becerros de oro en Bet-el y Dan para que el pueblo no fuera a Jerusalén.","El rey que hizo pecar a Israel con la idolatría.",[["1 R 11:31","Toma para ti los diez pedazos"],["1 R 12:28","He aquí tus dioses, oh Israel"]],""],
+ ["Asa",7,"crown","Rey de Judá que quitó los ídolos y depuso a su abuela por idólatra. Venció a un gran ejército etíope confiando en Dios, aunque al final de su vida buscó a los médicos y no a Jehová. Reinó 41 años.","Rey reformador de Judá.",[["2 Cr 14:11","En tu nombre venimos contra este ejército"],["2 Cr 16:9","Los ojos de Jehová contemplan toda la tierra"]],""],
+ ["Josafat",7,"crown","Rey de Judá que envió levitas a enseñar la Ley. Ante una gran coalición enemiga proclamó ayuno; los cantores marcharon delante del ejército y los enemigos se destruyeron entre sí.","Venció alabando a Dios.",[["2 Cr 20:12","No sabemos qué hacer, y a ti volvemos nuestros ojos"],["2 Cr 20:15","No es vuestra la guerra, sino de Dios"]],""],
+ ["Acab",7,"crown","Rey de Israel casado con Jezabel; construyó un templo a Baal en Samaria. Elías le anunció la sequía y lo enfrentó en el Carmelo. Se apoderó de la viña de Nabot. Murió en batalla, como había dicho el profeta Micaías.","El rey más malvado de Israel hasta su tiempo.",[["1 R 16:30","Hizo lo malo más que todos los que reinaron antes de él"],["1 R 18:17","¿Eres tú el que turbas a Israel?"],["1 R 21:20","¿Me has hallado, enemigo mío?"]],""],
+ ["Jezabel",7,"crown","Princesa de Sidón y esposa de Acab. Mató a profetas de Jehová, amenazó a Elías e hizo matar a Nabot para quedarse con su viña. Jehú ordenó arrojarla por una ventana.","Símbolo de idolatría y manipulación.",[["1 R 19:2","Amenaza de muerte a Elías"],["1 R 21:25","Jezabel su mujer lo incitaba"],["2 R 9:33-36","Su muerte"],["Ap 2:20","Esa mujer Jezabel"]],""],
+ ["Elías",7,"flame","Profeta de Tisbe que anunció a Acab una sequía que duró tres años y medio (Stg 5:17). Lo alimentaron cuervos y resucitó al hijo de la viuda de Sarepta. En el Carmelo desafió a los profetas de Baal y descendió fuego del cielo. Huyó de Jezabel y Dios le habló en un silbo apacible. Subió al cielo en un torbellino.","Profeta del fuego que no murió; apareció con Jesús en la transfiguración.",[["1 R 17:1","No habrá lluvia ni rocío en estos años"],["1 R 18:21","¿Hasta cuándo claudicaréis entre dos pensamientos?"],["1 R 18:38","Cayó fuego de Jehová"],["1 R 19:12","Un silbo apacible y delicado"],["2 R 2:11","Subió al cielo en un torbellino"],["Stg 5:17","Oró fervientemente para que no lloviese"]],""],
+ ["Eliseo",7,"flame","Labrador llamado por Elías mientras araba. Pidió una doble porción de su espíritu y la recibió. Dividió el Jordán, multiplicó el aceite de una viuda, resucitó al hijo de la sunamita y sanó al sirio Naamán de lepra.","Profeta de los milagros, sucesor de Elías.",[["2 R 2:9","Una doble porción de tu espíritu"],["2 R 4:34-35","Resucita al hijo de la sunamita"],["2 R 5:14","Naamán se zambulle siete veces"],["2 R 6:16-17","Más son los que están con nosotros"]],""],
+ ["Naamán",7,"sword","General del ejército de Siria, leproso. Una niña israelita cautiva lo envió al profeta Eliseo, quien le mandó lavarse siete veces en el Jordán. Primero se enojó; luego obedeció y quedó limpio.","Sanado al humillarse y obedecer.",[["2 R 5:3","La niña cautiva"],["2 R 5:14","Su carne se volvió como la de un niño"],["Lc 4:27","Ninguno fue limpiado, sino Naamán el sirio"]],""],
+ ["Jehú",7,"crown","Ungido por un discípulo de Eliseo para destruir la casa de Acab. Mató a Joram y a Jezabel y eliminó el culto a Baal en Israel, pero mantuvo los becerros de oro.","Famoso por conducir su carro con ímpetu.",[["2 R 9:20","El marchar del carro es como el de Jehú"],["2 R 10:28","Exterminó Jehú a Baal de Israel"]],""],
+ ["Atalía",7,"crown","Hija de Acab y Jezabel, reina de Judá. Al morir su hijo mató a la descendencia real para reinar; el niño Joás fue escondido seis años en el templo y luego proclamado rey.","Única mujer que reinó sola en Judá.",[["2 R 11:1-3","Destruye toda la descendencia real"],["2 R 11:14","¡Traición, traición!"]],""],
+ ["Joás (rey de Judá)",7,"crown","Escondido de niño por su tía Josaba y el sacerdote Joiada, fue coronado a los 7 años. Reparó el templo, pero tras la muerte de Joiada se apartó e hizo apedrear a Zacarías, hijo de Joiada.","Rey niño que empezó bien y terminó mal.",[["2 R 12:2","Hizo lo recto todo el tiempo que le dirigió Joiada"],["2 Cr 24:20-22","Apedrean a Zacarías"]],""],
+ ["Uzías",7,"crown","Rey de Judá desde los 16 años, próspero mientras buscó a Dios. Enaltecido, quiso quemar incienso en el templo y fue herido de lepra hasta su muerte. En el año en que murió, Isaías vio al Señor.","Su orgullo lo apartó del templo.",[["2 Cr 26:5","En estos días en que buscó a Jehová, él le prosperó"],["2 Cr 26:16","Su corazón se enalteció"],["Is 6:1","En el año que murió el rey Uzías"]],""],
+ ["Ezequías",7,"crown","Rey de Judá que destruyó los lugares altos y la serpiente de bronce. Cuando Senaquerib de Asiria sitió Jerusalén, oró y un ángel hirió a 185.000 asirios. Enfermo de muerte, oró y Dios le añadió 15 años.","Ningún rey de Judá confió en Dios como él.",[["2 R 18:5","En Jehová Dios de Israel puso su esperanza"],["2 R 19:35","El ángel de Jehová hirió a 185.000"],["2 R 20:5-6","Añadiré a tus días quince años"],["Is 38:1","Ordena tu casa"]],""],
+ ["Manasés (rey de Judá)",7,"crown","Hijo de Ezequías, reinó 55 años, el reinado más largo de Judá. Levantó altares a Baal e hizo pasar a su hijo por el fuego. Llevado a Babilonia, se humilló ante Dios y fue restaurado.","El rey más malvado de Judá, que se arrepintió.",[["2 R 21:9","Hizo más mal que las naciones"],["2 Cr 33:12-13","Se humilló y Dios oyó su oración"]],""],
+ ["Josías",7,"crown","Rey a los 8 años. Durante la reparación del templo se halló el libro de la Ley; al oírlo rasgó sus vestidos, renovó el pacto, destruyó la idolatría y celebró una gran Pascua. Murió en Meguido peleando contra el faraón Necao.","No hubo otro rey que se convirtiera a Jehová de todo corazón como él.",[["2 R 22:2","No se apartó a derecha ni a izquierda"],["2 R 22:8","He hallado el libro de la ley"],["2 R 23:25","No hubo otro rey antes de él"]],""],
+ ["Isaías",7,"scroll","Profeta en Jerusalén en los reinados de Uzías, Jotam, Acaz y Ezequías. Vio al Señor en el templo y respondió: «Heme aquí, envíame a mí». Anunció el juicio, el nacimiento del Emanuel, el Siervo sufriente y los cielos nuevos.","El profeta mesiánico por excelencia, muy citado en el Nuevo Testamento.",[["Is 1:18","Si vuestros pecados fueren como la grana"],["Is 6:8","Heme aquí, envíame a mí"],["Is 7:14","La virgen concebirá, y llamará su nombre Emanuel"],["Is 9:6","Admirable, Consejero, Dios Fuerte, Padre Eterno, Príncipe de Paz"],["Is 40:31","Los que esperan a Jehová tendrán nuevas fuerzas"],["Is 53:5","Herido fue por nuestras rebeliones"]],"Isaías"],
+ ["Jeremías",7,"scroll","Llamado siendo joven, profetizó unos 40 años en Judá hasta la caída de Jerusalén. Fue golpeado, encarcelado y echado en una cisterna por anunciar el juicio. Lloró por su pueblo y anunció un nuevo pacto.","El «profeta llorón».",[["Jer 1:5","Antes que te formase en el vientre te conocí"],["Jer 17:9","Engañoso es el corazón más que todas las cosas"],["Jer 29:11","Pensamientos de paz, y no de mal"],["Jer 31:33","Daré mi ley en su mente"],["Jer 33:3","Clama a mí, y yo te responderé"]],"Jeremías; Lamentaciones (tradición)"],
+ ["Baruc",7,"scroll","Escriba de Jeremías. Escribió sus profecías en un rollo que el rey Joacim quemó, y lo volvió a escribir.","Secretario fiel de Jeremías.",[["Jer 36:4","Escribió Baruc de boca de Jeremías"],["Jer 45:5","¿Y tú buscas para ti grandezas?"]],""],
+ ["Jonás",7,"scroll","Profeta enviado a Nínive, capital de Asiria, que huyó en barco a Tarsis. En una tormenta lo echaron al mar y un gran pez lo tragó tres días. Predicó en Nínive, la ciudad se arrepintió, y Jonás se enojó por la misericordia de Dios.","El profeta que huyó; Jesús lo usó como señal de su resurrección.",[["Jon 1:3","Se levantó para huir a Tarsis"],["Jon 1:17","Tres días y tres noches en el vientre del pez"],["Jon 2:9","La salvación es de Jehová"],["Jon 4:2","Eres Dios clemente y piadoso"],["Mt 12:40","Como estuvo Jonás en el vientre del gran pez"]],"Jonás"],
+ ["Oseas",7,"scroll","Profeta en el reino del norte. Dios le mandó casarse con Gomer, una mujer infiel, como imagen del amor de Dios por un pueblo idólatra.","Su matrimonio ilustró el amor fiel de Dios.",[["Os 4:6","Mi pueblo fue destruido, porque le faltó conocimiento"],["Os 6:6","Misericordia quiero, y no sacrificio"],["Os 11:1","De Egipto llamé a mi hijo"]],"Oseas"],
+ ["Amós",7,"scroll","Boyero y recogedor de higos silvestres de Tecoa, en Judá, enviado a profetizar en Israel contra la injusticia y la religión vacía.","Profeta de la justicia.",[["Am 3:3","¿Andarán dos juntos, si no estuvieren de acuerdo?"],["Am 5:24","Corra el juicio como las aguas"],["Am 7:14-15","No soy profeta; soy boyero"]],"Amós"],
+ ["Miqueas",7,"scroll","Profeta de Moreset, contemporáneo de Isaías. Denunció a los líderes corruptos y anunció que el Mesías nacería en Belén.","Anunció dónde nacería el Mesías.",[["Mi 5:2","Belén Efrata, de ti me saldrá el que será Señor"],["Mi 6:8","Hacer justicia, amar misericordia y humillarte ante tu Dios"],["Mi 7:18","¿Qué Dios como tú?"]],"Miqueas"],
+ ["Habacuc",7,"scroll","Profeta que preguntó a Dios por qué toleraba la maldad y por qué usaría a los caldeos. Dios le respondió que el justo por su fe vivirá; terminó con un cántico de confianza.","El profeta que dialogó con Dios.",[["Hab 1:2","¿Hasta cuándo, oh Jehová, clamaré?"],["Hab 2:4","El justo por su fe vivirá"],["Hab 3:17-18","Aunque la higuera no florezca, yo me alegraré en Jehová"]],"Habacuc"],
+ ["Nabucodonosor",8,"crown","Rey de Babilonia que llevó cautivos a Daniel y a otros jóvenes y destruyó Jerusalén y el templo. Soñó con una gran estatua, levantó otra de oro y fue humillado viviendo como animal hasta reconocer al Altísimo.","Destruyó Jerusalén y terminó alabando a Dios.",[["Dn 2:31-45","El sueño de la estatua"],["Dn 3:25","Veo cuatro varones sueltos en medio del fuego"],["Dn 4:37","Alabo, engrandezco y glorifico al Rey del cielo"]],""],
+ ["Daniel",8,"chain","Joven noble llevado a Babilonia que propuso no contaminarse con la comida del rey. Interpretó los sueños de Nabucodonosor y la escritura en la pared en el banquete de Belsasar. Siguió orando tres veces al día pese al decreto de Darío, y Dios lo libró del foso de los leones. Recibió visiones de los reinos futuros.","Fiel a Dios en un imperio pagano.",[["Dn 1:8","Propuso en su corazón no contaminarse"],["Dn 2:20-22","Sea bendito el nombre de Dios"],["Dn 6:10","Se arrodillaba tres veces al día"],["Dn 6:22","Mi Dios envió su ángel"],["Dn 12:3","Los entendidos resplandecerán"]],"Daniel"],
+ ["Sadrac, Mesac y Abed-nego",8,"chain","Compañeros de Daniel (Ananías, Misael y Azarías). Se negaron a adorar la estatua de oro de Nabucodonosor y fueron echados en un horno siete veces más caliente; salieron ilesos y en el fuego se vio a un cuarto varón.","Prefirieron el horno antes que la idolatría.",[["Dn 3:17-18","Nuestro Dios puede librarnos; y si no..."],["Dn 3:25","El aspecto del cuarto es semejante a hijo de los dioses"]],""],
+ ["Ezequiel",8,"chain","Sacerdote llevado cautivo a Babilonia. Vio la gloria de Dios junto al río Quebar y realizó actos simbólicos para anunciar la caída de Jerusalén. Tuvo la visión del valle de huesos secos y de un nuevo templo.","Profeta de la gloria de Dios en el exilio.",[["Ez 1:28","La apariencia de la gloria de Jehová"],["Ez 36:26","Os daré corazón nuevo"],["Ez 37:4-5","Huesos secos, oíd palabra de Jehová"]],"Ezequiel"],
+ ["Belsasar",8,"crown","Último rey de Babilonia en el libro de Daniel. En un banquete bebió con los vasos del templo y una mano escribió en la pared. Daniel la interpretó: pesado y hallado falto. Esa misma noche murió.","«Pesado has sido en balanza, y fuiste hallado falto».",[["Dn 5:5","Los dedos de una mano escribían"],["Dn 5:25-27","Mene, Mene, Tekel, Uparsin"]],""],
+ ["Ciro",9,"crown","Rey de Persia que conquistó Babilonia y, en su primer año, decretó que los judíos volvieran a reconstruir el templo. Isaías lo nombró por adelantado.","Rey pagano llamado «ungido» de Jehová.",[["Is 44:28","Dice de Ciro: es mi pastor"],["Is 45:1","Así dice Jehová a su ungido, a Ciro"],["Esd 1:2-3","Me ha mandado que le edifique casa"]],""],
+ ["Zorobabel",9,"temple","Descendiente de David que dirigió el primer regreso desde Babilonia y la reconstrucción del templo, animado por los profetas Hageo y Zacarías.","Constructor del segundo templo.",[["Esd 3:8","Comenzaron Zorobabel y Jesúa"],["Zac 4:6","No con ejército, ni con fuerza, sino con mi Espíritu"],["Mt 1:12","En la genealogía de Jesús"]],""],
+ ["Hageo y Zacarías",9,"scroll","Profetas del retorno que animaron al pueblo a terminar el templo detenido. Zacarías tuvo ocho visiones nocturnas y profecías sobre el Mesías.","Profetas de la reconstrucción.",[["Hag 1:4","¿Es para vosotros tiempo de habitar en casas artesonadas?"],["Hag 2:9","La gloria postrera de esta casa será mayor"],["Zac 9:9","Tu rey vendrá a ti, cabalgando sobre un asno"],["Zac 12:10","Mirarán a mí, a quien traspasaron"]],"Hageo; Zacarías"],
+ ["Esdras",9,"temple","Sacerdote y escriba, descendiente de Aarón, que volvió de Babilonia con un segundo grupo. Había preparado su corazón para estudiar, cumplir y enseñar la Ley. La leyó ante el pueblo y combatió los matrimonios con extranjeros idólatras.","Restaurador de la Ley tras el exilio.",[["Esd 7:10","Había preparado su corazón para inquirir la ley de Jehová"],["Neh 8:5-8","Lee la Ley y el pueblo entiende"]],"Esdras; 1 y 2 Crónicas (tradición)"],
+ ["Nehemías",9,"temple","Copero del rey persa Artajerjes. Al saber que los muros de Jerusalén estaban derribados lloró y oró; obtuvo permiso del rey, organizó al pueblo y terminó el muro en 52 días pese a la oposición de Sanbalat y Tobías.","Reconstruyó los muros de Jerusalén.",[["Neh 1:4","Lloré, e hice duelo, y ayuné"],["Neh 2:20","El Dios de los cielos nos prosperará"],["Neh 4:17","Con una mano trabajaban y en la otra tenían la espada"],["Neh 8:10","El gozo de Jehová es vuestra fuerza"]],"Nehemías"],
+ ["Ester",9,"crown","Joven judía huérfana, criada por su primo Mardoqueo, que llegó a ser reina de Persia. Cuando Amán tramó exterminar a los judíos, ayunó tres días y se presentó ante el rey sin ser llamada. Desenmascaró a Amán y su pueblo se salvó; de ahí nace la fiesta de Purim.","La reina que arriesgó su vida por su pueblo.",[["Est 4:14","¿Y quién sabe si para esta hora has llegado al reino?"],["Est 4:16","Y si perezco, que perezca"],["Est 9:28","Los días de Purim"]],"Ester (lleva su nombre)"],
+ ["Mardoqueo",9,"crown","Judío benjamita en Susa, primo de Ester. Descubrió una conspiración contra el rey y se negó a inclinarse ante Amán. Terminó siendo el segundo después del rey.","Su fidelidad salvó al rey y a su pueblo.",[["Est 2:7","Criaba a Ester"],["Est 3:2","Mardoqueo ni se arrodillaba ni se humillaba"],["Est 10:3","Procuró el bienestar de su pueblo"]],""],
+ ["Amán",9,"crown","Agagueo engrandecido por el rey Asuero. Enfurecido porque Mardoqueo no se inclinaba, logró un decreto para exterminar a los judíos. Fue colgado en la horca que había preparado para Mardoqueo.","Cayó en su propia trampa.",[["Est 3:6","Procuró destruir a todos los judíos"],["Est 7:10","Colgaron a Amán en la horca"]],""],
+ ["Malaquías",9,"scroll","Último profeta del Antiguo Testamento. Reprendió a sacerdotes y pueblo por ofrendas defectuosas, divorcios y falta de diezmos, y anunció la venida del mensajero y de Elías.","Su libro cierra el Antiguo Testamento.",[["Mal 3:1","Yo envío mi mensajero"],["Mal 3:6","Yo Jehová no cambio"],["Mal 3:10","Traed todos los diezmos al alfolí"],["Mal 4:5","Os envío el profeta Elías"]],"Malaquías"],
+ ["Jesús",10,"cross","Nació en Belén de la virgen María y creció en Nazaret. Hacia los 30 años fue bautizado por Juan y comenzó su ministerio: enseñó sobre el reino de Dios, sanó enfermos, resucitó muertos y llamó a doce apóstoles. Fue traicionado, juzgado y crucificado bajo Poncio Pilato; resucitó al tercer día, se apareció a sus discípulos y ascendió al cielo.","El Hijo de Dios y Salvador, centro de toda la Biblia.",[["Jn 3:16","De tal manera amó Dios al mundo"],["Jn 14:6","Yo soy el camino, y la verdad, y la vida"],["Mt 11:28","Venid a mí todos los que estáis trabajados y cargados"],["Mt 22:37-39","Amarás al Señor tu Dios... y a tu prójimo"],["Jn 11:25","Yo soy la resurrección y la vida"],["Mt 28:19-20","Id, y haced discípulos a todas las naciones"]],"Mateo, Marcos, Lucas y Juan narran su vida"],
+ ["María, madre de Jesús",10,"star","Joven virgen de Nazaret comprometida con José. El ángel Gabriel le anunció que concebiría por el Espíritu Santo al Hijo del Altísimo. Dio a luz a Jesús en Belén, estuvo en las bodas de Caná, al pie de la cruz y con los discípulos después de la ascensión.","Madre de Jesús, ejemplo de fe y humildad.",[["Lc 1:38","He aquí la sierva del Señor"],["Lc 1:46-47","Engrandece mi alma al Señor"],["Lc 2:19","Guardaba todas estas cosas en su corazón"],["Jn 2:5","Haced todo lo que os dijere"],["Hch 1:14","Perseveraban unánimes en oración"]],""],
+ ["José de Nazaret",10,"star","Carpintero descendiente de David, comprometido con María. Al saber que estaba encinta pensó dejarla en secreto, pero un ángel le habló en sueños. Llevó a la familia a Egipto para escapar de Herodes y luego se estableció en Nazaret.","Padre adoptivo de Jesús, hombre justo y obediente.",[["Mt 1:19","José su marido, como era justo"],["Mt 1:20-21","Llamarás su nombre Jesús"],["Mt 2:13-14","Huye a Egipto"]],""],
+ ["Zacarías y Elisabet",10,"star","Sacerdote y su esposa, justos y ya ancianos. El ángel Gabriel anunció a Zacarías el nacimiento de Juan; por no creer quedó mudo hasta que el niño nació. Elisabet, llena del Espíritu, bendijo a María.","Padres de Juan el Bautista.",[["Lc 1:13","Tu mujer Elisabet te dará a luz un hijo"],["Lc 1:42","Bendita tú entre las mujeres"],["Lc 1:68","Bendito el Señor Dios de Israel"]],""],
+ ["Simeón y Ana la profetisa",10,"star","Ancianos que esperaban la redención de Israel. Cuando presentaron a Jesús en el templo, Simeón lo tomó en brazos y bendijo a Dios; Ana daba gracias y hablaba del niño a todos.","Reconocieron al Mesías siendo un bebé.",[["Lc 2:29-32","Ahora, Señor, despides a tu siervo en paz"],["Lc 2:36-38","Ana daba gracias a Dios"]],""],
+ ["Juan el Bautista",10,"cross","Hijo de Zacarías y Elisabet. Vivió en el desierto vestido de pelo de camello, predicando arrepentimiento y bautizando en el Jordán. Señaló a Jesús como el Cordero de Dios y lo bautizó. Herodes Antipas lo encarceló por denunciar su matrimonio con Herodías y lo hizo decapitar.","El precursor; Jesús dijo que no hubo mayor nacido de mujer.",[["Mt 3:2","Arrepentíos, porque el reino de los cielos se ha acercado"],["Mt 3:11","Él os bautizará en Espíritu Santo y fuego"],["Jn 1:29","He aquí el Cordero de Dios"],["Jn 3:30","Es necesario que él crezca, pero que yo mengüe"],["Mt 11:11","No se ha levantado otro mayor que Juan el Bautista"]],""],
+ ["Pedro",10,"cross","Pescador llamado Simón, a quien Jesús llamó Pedro (piedra). Caminó sobre el agua, confesó que Jesús era el Cristo y lo negó tres veces la noche del arresto. Restaurado por Jesús, predicó en Pentecostés y se añadieron unas 3.000 personas; abrió el evangelio a los gentiles en casa de Cornelio.","Líder de los apóstoles: negó y fue restaurado.",[["Mt 16:16","Tú eres el Cristo, el Hijo del Dios viviente"],["Mt 14:29-30","Camina sobre el agua"],["Lc 22:61-62","Lloró amargamente"],["Jn 21:17","Apacienta mis ovejas"],["Hch 2:38","Arrepentíos, y bautícese cada uno"],["1 P 5:7","Echando toda vuestra ansiedad sobre él"]],"1 y 2 Pedro"],
+ ["Andrés",10,"cross","Pescador, hermano de Pedro y antes discípulo de Juan el Bautista. Llevó a su hermano a Jesús y presentó al muchacho de los cinco panes y dos peces.","El que lleva a otros a Jesús.",[["Jn 1:41","Hemos hallado al Mesías"],["Jn 6:8-9","Aquí está un muchacho que tiene cinco panes"]],""],
+ ["Jacobo, hijo de Zebedeo",10,"cross","Pescador, hermano de Juan. Con Pedro y Juan presenció la transfiguración y estuvo en Getsemaní. Jesús los llamó Boanerges, «hijos del trueno». Herodes Agripa lo mató a espada.","Primer apóstol mártir.",[["Mr 3:17","Hijos del trueno"],["Mr 9:2","Testigo de la transfiguración"],["Hch 12:2","Mató a espada a Jacobo"]],""],
+ ["Juan, el apóstol",10,"cross","Hermano de Jacobo y pescador. Formó parte del círculo íntimo de Jesús, se recostó junto a él en la última cena y recibió el encargo de cuidar a María. Llegó primero a la tumba vacía. Desterrado en Patmos, recibió el Apocalipsis.","El discípulo amado; apóstol del amor.",[["Jn 13:23","Al cual Jesús amaba"],["Jn 19:26-27","He ahí tu madre"],["Jn 20:31","Para que creáis que Jesús es el Cristo"],["1 Jn 4:8","Dios es amor"],["Ap 1:9","Yo Juan... estaba en la isla llamada Patmos"]],"Juan; 1, 2 y 3 Juan; Apocalipsis"],
+ ["Felipe, el apóstol",10,"cross","Apóstol de Betsaida. Llevó a Natanael a Jesús, calculó que no alcanzaría el pan para la multitud y pidió a Jesús que les mostrara al Padre.","Su pregunta provocó una de las grandes respuestas de Jesús.",[["Jn 1:45-46","Ven y ve"],["Jn 14:8-9","El que me ha visto a mí, ha visto al Padre"]],""],
+ ["Natanael",10,"cross","De Caná, escéptico porque Jesús venía de Nazaret. Jesús lo vio debajo de la higuera y lo llamó verdadero israelita; él lo confesó como Hijo de Dios. Suele identificarse con el apóstol Bartolomé.","«Verdaderamente un israelita en quien no hay engaño».",[["Jn 1:46","¿De Nazaret puede salir algo de bueno?"],["Jn 1:47-49","Tú eres el Hijo de Dios"]],""],
+ ["Mateo",10,"cross","Recaudador de impuestos (publicano) en Capernaum, también llamado Leví. Dejó su mesa cuando Jesús le dijo «Sígueme» y ofreció un banquete con publicanos y pecadores.","Publicano convertido en apóstol.",[["Mt 9:9","Sígueme. Y se levantó y le siguió"],["Mt 9:12-13","No he venido a llamar a justos, sino a pecadores"]],"Mateo (tradición)"],
+ ["Tomás",10,"cross","Apóstol llamado Dídimo (mellizo). Se dispuso a morir con Jesús, preguntó por el camino y no creyó en la resurrección hasta ver las heridas; entonces confesó a Jesús como Señor y Dios.","El que dudó y luego confesó.",[["Jn 11:16","Vamos también nosotros, para que muramos con él"],["Jn 14:5-6","¿Cómo, pues, podemos saber el camino?"],["Jn 20:28","¡Señor mío, y Dios mío!"],["Jn 20:29","Bienaventurados los que no vieron, y creyeron"]],""],
+ ["Judas Iscariote",10,"cross","Apóstol encargado de la bolsa del dinero, de la que sustraía. Acordó entregar a Jesús por treinta piezas de plata y lo identificó con un beso en Getsemaní. Después devolvió el dinero, arrepentido, y murió; Matías ocupó su lugar.","El que traicionó a Jesús.",[["Jn 12:6","Era ladrón"],["Mt 26:15","Treinta piezas de plata"],["Lc 22:48","¿Con un beso entregas al Hijo del Hombre?"],["Mt 27:3-5","Devuelve las monedas"]],""],
+ ["María Magdalena",10,"cross","Jesús expulsó de ella siete demonios y ella lo siguió, sirviéndole con sus bienes. Estuvo junto a la cruz y en la sepultura. Fue la primera en ver a Jesús resucitado y en anunciarlo a los discípulos.","Primera testigo de la resurrección.",[["Lc 8:2","De la que habían salido siete demonios"],["Jn 20:16","¡Raboni!"],["Jn 20:18","He visto al Señor"]],""],
+ ["Marta y María de Betania",10,"cross","Hermanas de Lázaro y amigas de Jesús. Marta se afanaba sirviendo mientras María escuchaba a sus pies. Marta confesó a Jesús como el Cristo; María lo ungió con perfume de nardo antes de su muerte.","Servicio y adoración en la misma casa.",[["Lc 10:41-42","María ha escogido la buena parte"],["Jn 11:27","Yo he creído que tú eres el Cristo"],["Jn 12:3","Ungió los pies de Jesús"]],""],
+ ["Lázaro",10,"cross","Hermano de Marta y María y amigo de Jesús. Llevaba cuatro días en la tumba cuando Jesús lloró y lo llamó fuera. Muchos creyeron, y los principales sacerdotes acordaron matarlo también.","El amigo al que Jesús resucitó.",[["Jn 11:35","Jesús lloró"],["Jn 11:43","¡Lázaro, ven fuera!"],["Jn 12:10-11","Acordaron dar muerte también a Lázaro"]],""],
+ ["Nicodemo",10,"cross","Fariseo y principal de los judíos que visitó a Jesús de noche; Jesús le habló del nuevo nacimiento. Después lo defendió ante el concilio y ayudó a sepultarlo con mirra y áloes.","A él se dirigió la conversación de Juan 3:16.",[["Jn 3:3","El que no naciere de nuevo, no puede ver el reino de Dios"],["Jn 3:16","De tal manera amó Dios al mundo"],["Jn 19:39","Trajo un compuesto de mirra y de áloes"]],""],
+ ["La mujer samaritana",10,"cross","Mujer de Sicar que fue al pozo de Jacob a mediodía. Jesús le pidió agua, le habló del agua viva y le reveló que él era el Mesías. Ella dejó su cántaro y llevó a su pueblo a conocerlo.","Jesús le habló del agua viva y de adorar en espíritu y verdad.",[["Jn 4:14","El agua que yo le daré será en él una fuente"],["Jn 4:24","Dios es Espíritu"],["Jn 4:26","Yo soy, el que habla contigo"],["Jn 4:29","Venid, ved a un hombre"]],""],
+ ["Zaqueo",10,"cross","Jefe de los publicanos de Jericó, rico y de baja estatura. Subió a un sicómoro para ver a Jesús, quien se invitó a su casa. Prometió dar la mitad de sus bienes a los pobres y devolver cuadruplicado lo defraudado.","Su encuentro con Jesús cambió su vida.",[["Lc 19:5","Hoy es necesario que pose yo en tu casa"],["Lc 19:8","La mitad de mis bienes doy a los pobres"],["Lc 19:10","Vino a buscar y a salvar lo que se había perdido"]],""],
+ ["Bartimeo",10,"cross","Mendigo ciego de Jericó que gritaba a Jesús pidiendo misericordia. Aunque lo reprendían, siguió clamando; Jesús lo sanó y él lo siguió en el camino.","Su fe insistente lo sanó.",[["Mr 10:47","¡Jesús, Hijo de David, ten misericordia de mí!"],["Mr 10:52","Tu fe te ha salvado"]],""],
+ ["Herodes el Grande",10,"crown","Rey de Judea bajo Roma. Recibió a los magos y, temiendo al rey recién nacido, mandó matar a los niños de Belén de dos años para abajo.","El rey que quiso matar a Jesús niño.",[["Mt 2:3","Se turbó, y toda Jerusalén con él"],["Mt 2:16","Mandó matar a todos los niños menores de dos años"]],""],
+ ["Herodes Antipas",10,"crown","Hijo de Herodes el Grande y tetrarca de Galilea. Hizo decapitar a Juan el Bautista por una promesa a la hija de Herodías. Jesús lo llamó «zorra», y Pilato le envió a Jesús durante el juicio.","Mandó matar a Juan el Bautista.",[["Mr 6:27-28","La cabeza de Juan"],["Lc 13:32","Id, y decid a aquella zorra"],["Lc 23:8-11","Jesús ante Herodes"]],""],
+ ["Caifás",10,"temple","Sumo sacerdote que aconsejó que convenía que un hombre muriera por el pueblo. Presidió el interrogatorio de Jesús y lo acusó de blasfemia.","El sumo sacerdote que condenó a Jesús.",[["Jn 11:49-50","Nos conviene que un hombre muera por el pueblo"],["Mt 26:65","¡Ha blasfemado!"]],""],
+ ["Poncio Pilato",10,"crown","Gobernador romano de Judea. No halló delito en Jesús y quiso soltarlo, pero ante la presión de la multitud se lavó las manos, soltó a Barrabás y lo entregó para ser crucificado. Escribió sobre la cruz: «Rey de los judíos».","Bajo su autoridad Jesús fue crucificado.",[["Jn 18:38","¿Qué es la verdad?"],["Mt 27:24","Inocente soy yo de la sangre de este justo"],["Jn 19:22","Lo que he escrito, he escrito"]],""],
+ ["Barrabás",10,"chain","Preso famoso, encarcelado por sedición y homicidio. La multitud pidió que lo soltaran a él en lugar de Jesús.","Liberado mientras Jesús era condenado.",[["Mt 27:21","¡A Barrabás!"],["Lc 23:19","Echado en la cárcel por sedición y homicidio"]],""],
+ ["José de Arimatea",10,"cross","Hombre rico y miembro noble del concilio, discípulo de Jesús en secreto. Pidió a Pilato el cuerpo de Jesús y lo puso en su sepulcro nuevo, cavado en una peña.","Dio su propia tumba para el Señor.",[["Mt 27:57-60","Lo puso en su sepulcro nuevo"],["Mr 15:43","Vino y entró osadamente a Pilato"]],""],
+ ["El malhechor arrepentido",10,"cross","Uno de los dos malhechores crucificados con Jesús. Reprendió al otro, reconoció la inocencia de Jesús y le pidió que se acordara de él.","Recibió en la cruz la promesa del paraíso.",[["Lc 23:42","Acuérdate de mí cuando vengas en tu reino"],["Lc 23:43","Hoy estarás conmigo en el paraíso"]],""],
+ ["Matías",11,"dove","Discípulo que acompañó a Jesús desde el bautismo de Juan. Fue elegido por sorteo para ocupar el lugar de Judas.","Completó el grupo de los doce.",[["Hch 1:21-26","La suerte cayó sobre Matías"]],""],
+ ["Esteban",11,"dove","Uno de los siete elegidos para atender a las viudas; lleno de fe y del Espíritu, hacía grandes prodigios. Acusado ante el concilio, repasó la historia de Israel; fue apedreado mientras oraba por quienes lo mataban. Saulo consentía en su muerte.","Primer mártir cristiano.",[["Hch 6:8","Lleno de gracia y de poder"],["Hch 7:56","Veo los cielos abiertos"],["Hch 7:60","Señor, no les tomes en cuenta este pecado"]],""],
+ ["Felipe, el evangelista",11,"dove","Uno de los siete. Predicó con milagros en Samaria. Un ángel lo guió al camino de Gaza, donde explicó Isaías 53 a un eunuco etíope y lo bautizó. Vivía en Cesarea con cuatro hijas que profetizaban.","Llevó el evangelio a Samaria y a un etíope.",[["Hch 8:5","Les predicaba a Cristo"],["Hch 8:35","Le anunció el evangelio de Jesús"],["Hch 21:8-9","Felipe el evangelista"]],""],
+ ["El eunuco etíope",11,"dove","Funcionario de Candace, reina de Etiopía, que volvía de adorar en Jerusalén leyendo a Isaías. Felipe le explicó el pasaje; creyó y fue bautizado en el camino.","Creyó leyendo a Isaías y siguió gozoso su camino.",[["Hch 8:30-31","¿Cómo podré, si alguno no me enseñare?"],["Hch 8:36","Aquí hay agua; ¿qué impide que yo sea bautizado?"]],""],
+ ["Ananías y Safira",11,"dove","Matrimonio de la iglesia de Jerusalén que vendió una propiedad y se quedó con parte del dinero, fingiendo darlo todo. Pedro les dijo que habían mentido al Espíritu Santo y ambos cayeron muertos.","Advertencia contra la hipocresía.",[["Hch 5:3-4","No has mentido a los hombres, sino a Dios"],["Hch 5:11","Vino gran temor sobre toda la iglesia"]],""],
+ ["Ananías de Damasco",11,"dove","Discípulo al que el Señor envió a orar por Saulo, recién convertido y ciego. Aunque temía, obedeció; Saulo recobró la vista y fue bautizado.","Recibió al perseguidor como hermano.",[["Hch 9:15","Instrumento escogido me es este"],["Hch 9:17","Hermano Saulo"]],""],
+ ["Dorcas (Tabita)",11,"dove","Discípula de Jope que abundaba en buenas obras y hacía túnicas para las viudas. Murió y Pedro la resucitó.","Resucitada por Pedro.",[["Hch 9:36","Abundaba en buenas obras y en limosnas"],["Hch 9:40","Tabita, levántate"]],""],
+ ["Cornelio",11,"dove","Centurión romano en Cesarea, piadoso y generoso. Un ángel le dijo que hiciera venir a Pedro; mientras Pedro predicaba, el Espíritu Santo descendió sobre los gentiles de su casa.","Primer gentil cuya conversión narra Hechos.",[["Hch 10:2","Piadoso y temeroso de Dios con toda su casa"],["Hch 10:34-35","Dios no hace acepción de personas"],["Hch 10:44","El Espíritu Santo cayó sobre todos"]],""],
+ ["Pablo (Saulo de Tarso)",11,"letter","Fariseo que perseguía a la iglesia. Jesús se le apareció camino a Damasco y lo llamó como apóstol a los gentiles. Hizo tres viajes misioneros fundando iglesias, sufrió azotes, naufragios y cárceles, y escribió trece cartas. Apeló al César y fue llevado preso a Roma.","El gran misionero y maestro de la iglesia primitiva.",[["Hch 9:4","Saulo, Saulo, ¿por qué me persigues?"],["Ro 1:16","No me avergüenzo del evangelio"],["Ro 8:28","A los que aman a Dios, todas las cosas les ayudan a bien"],["Gá 2:20","Ya no vivo yo, mas vive Cristo en mí"],["Fil 4:13","Todo lo puedo en Cristo que me fortalece"],["2 Ti 4:7","He peleado la buena batalla"]],"Romanos a Filemón (13 cartas)"],
+ ["Bernabé",11,"dove","José, levita de Chipre, llamado Bernabé («hijo de consolación»). Vendió una heredad para la iglesia, presentó a Saulo a los apóstoles y lo llevó a Antioquía. Acompañó a Pablo en el primer viaje; se separaron por causa de Juan Marcos.","El animador que creyó en otros.",[["Hch 4:36-37","Hijo de consolación"],["Hch 11:24","Varón bueno, y lleno del Espíritu Santo"],["Hch 15:39","Hubo tal desacuerdo entre ellos"]],""],
+ ["Silas",11,"dove","Profeta de la iglesia de Jerusalén que acompañó a Pablo en su segundo viaje. En Filipos, azotados y en el cepo, cantaban himnos a medianoche cuando un terremoto abrió las puertas.","Cantó en la cárcel junto a Pablo.",[["Hch 15:40","Pablo, escogiendo a Silas"],["Hch 16:25","Cantaban himnos a Dios"]],""],
+ ["El carcelero de Filipos",11,"chain","Encargado de la cárcel. Tras el terremoto, creyendo que los presos habían huido, iba a matarse, pero Pablo lo detuvo. Preguntó qué debía hacer para ser salvo y fue bautizado con toda su casa.","Su pregunta y la respuesta de Pablo son de las más citadas.",[["Hch 16:30","¿Qué debo hacer para ser salvo?"],["Hch 16:31","Cree en el Señor Jesucristo, y serás salvo, tú y tu casa"]],""],
+ ["Lidia",11,"dove","Vendedora de púrpura de Tiatira que adoraba a Dios. Junto al río, en Filipos, el Señor abrió su corazón para oír a Pablo; fue bautizada y hospedó a los misioneros.","Primera convertida en Europa narrada en Hechos.",[["Hch 16:14","El Señor abrió el corazón de ella"],["Hch 16:15","Entrad en mi casa"]],""],
+ ["Timoteo",11,"letter","Joven de Listra, hijo de madre judía creyente y padre griego. Acompañó a Pablo en sus viajes y fue enviado a varias iglesias; quedó a cargo en Éfeso.","Hijo espiritual de Pablo.",[["1 Ti 4:12","Ninguno tenga en poco tu juventud"],["2 Ti 1:5","La fe de tu abuela Loida y de tu madre Eunice"],["2 Ti 3:16","Toda la Escritura es inspirada por Dios"]],"Destinatario de 1 y 2 Timoteo"],
+ ["Tito",11,"letter","Colaborador griego de Pablo. Lo acompañó a Jerusalén, llevó encargos a Corinto y quedó en Creta para organizar las iglesias.","Destinatario de la carta a Tito.",[["Gá 2:3","Ni aun Tito, siendo griego, fue obligado a circuncidarse"],["Tit 1:5","Te dejé en Creta"]],"Destinatario de Tito"],
+ ["Lucas",11,"letter","Médico y compañero de viaje de Pablo; en partes de Hechos escribe en primera persona plural. Investigó con diligencia para escribir un relato ordenado y estuvo con Pablo hasta el final.","Autor de Lucas y Hechos.",[["Lc 1:3","Escribírtelas por orden"],["Col 4:14","Lucas el médico amado"],["2 Ti 4:11","Solo Lucas está conmigo"]],"Lucas; Hechos"],
+ ["Juan Marcos",11,"letter","Hijo de una María en cuya casa se reunía la iglesia de Jerusalén. Abandonó a Pablo y Bernabé en el primer viaje, pero más tarde Pablo lo consideró útil. Estuvo asociado a Pedro.","Autor tradicional del Evangelio de Marcos.",[["Hch 12:12","La casa de María, madre de Juan Marcos"],["Hch 13:13","Juan, apartándose de ellos"],["2 Ti 4:11","Me es útil para el ministerio"],["1 P 5:13","Marcos mi hijo"]],"Marcos (tradición)"],
+ ["Priscila y Aquila",11,"dove","Matrimonio judío, fabricantes de tiendas, expulsados de Roma. Trabajaron con Pablo en Corinto y Éfeso, instruyeron a Apolos y tuvieron una iglesia en su casa.","Colaboradores que arriesgaron la vida por Pablo.",[["Hch 18:2-3","Eran del mismo oficio"],["Hch 18:26","Le expusieron más exactamente el camino de Dios"],["Ro 16:3-4","Expusieron su vida por mí"]],""],
+ ["Apolos",11,"dove","Judío de Alejandría, elocuente y poderoso en las Escrituras. Enseñaba en Éfeso conociendo solo el bautismo de Juan; Priscila y Aquila lo instruyeron. Fue de gran ayuda en Corinto.","Gran predicador y maestro.",[["Hch 18:24","Varón elocuente, poderoso en las Escrituras"],["1 Co 3:6","Yo planté, Apolos regó; pero el crecimiento lo ha dado Dios"]],""],
+ ["Jacobo, hermano del Señor",11,"letter","Hermano de Jesús que no creía en él durante su ministerio. Jesús resucitado se le apareció y llegó a ser líder de la iglesia de Jerusalén; habló en el concilio sobre los gentiles.","Autor tradicional de la carta de Santiago.",[["Jn 7:5","Ni aun sus hermanos creían en él"],["1 Co 15:7","Después apareció a Jacobo"],["Hch 15:13-19","Que no se inquiete a los gentiles"],["Stg 1:22","Sed hacedores de la palabra"]],"Santiago"],
+ ["Judas, hermano del Señor",11,"letter","Hermano de Jesús y de Jacobo. Se presenta como siervo de Jesucristo y exhorta a contender por la fe frente a falsos maestros.","Autor tradicional de la carta de Judas.",[["Mt 13:55","Sus hermanos Jacobo, José, Simón y Judas"],["Jud 3","Que contendáis ardientemente por la fe"],["Jud 24-25","A aquel que es poderoso para guardaros sin caída"]],"Judas"],
+ ["Filemón y Onésimo",11,"letter","Filemón era un cristiano de Colosas con una iglesia en su casa. Su esclavo Onésimo huyó, se convirtió junto a Pablo en prisión y volvió con una carta que pide recibirlo como hermano amado.","Una historia de reconciliación.",[["Flm 10-11","Onésimo, en otro tiempo inútil, ahora útil"],["Flm 16","Como hermano amado"]],"Filemón"],
+ ["Félix, Festo y Agripa",11,"crown","Gobernadores y rey ante quienes Pablo se defendió en Cesarea. Félix se espantó al oír del juicio venidero; Festo lo creyó loco; Agripa dijo que casi lo persuadía a ser cristiano.","Escucharon el evangelio de boca de Pablo.",[["Hch 24:25","Ahora vete; pero cuando tenga oportunidad te llamaré"],["Hch 26:24","Estás loco, Pablo"],["Hch 26:28","Por poco me persuades a ser cristiano"]],""],
+ ["Eutico",11,"dove","Joven de Troas que se durmió durante un largo discurso de Pablo y cayó desde un tercer piso; Pablo lo abrazó y lo llevaron vivo.","El joven que cayó por la ventana.",[["Hch 20:9-12","Cayó del tercer piso"]],""]
+];
+const fe=document.getElementById("fe"),q=document.getElementById("q");
+fe.innerHTML='<option value="-1">Todas las etapas</option>'+ERAS.map((e,i)=>`<option value="${i}">${e[2]}</option>`).join('');
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+let LIST=[];
+function pj(){
+ const t=norm(q.value),f=+fe.value;
+ LIST=PJ.map((p,i)=>i).filter(i=>{const p=PJ[i];return(f<0||p[1]===f)&&(!t||norm(p[0]+" "+p[3]+" "+p[4]+" "+ERAS[p[1]][2]).includes(t))});
+ document.getElementById("pcount").textContent=`${LIST.length} de ${PJ.length}`;
+ document.getElementById("pgrid").innerHTML=LIST.map(i=>{const p=PJ[i];return`<button class="pc" data-i="${i}">${IC[p[2]](ERAS[p[1]][1])}<span><h3>${p[0]}</h3><span class="e">${ERAS[p[1]][2]}</span><p>${p[4]}</p><span class="r">${p[5].length} versículo${p[5].length>1?'s':''} clave · Ver historia</span></span></button>`}).join('')||'<p class="mut">Sin resultados.</p>';
+}
+q.oninput=fe.onchange=pj;pj();
+const md=document.getElementById("md"),mb=document.getElementById("mbody");
+let cur=-1,lastFocus=null;
+function openP(i){
+ cur=i;const p=PJ[i],c=ERAS[p[1]][1];
+ mb.innerHTML=`<div class="mh" style="background:${c}">${IC[p[2]]("#ffffff33")}<div><div class="me">${ERAS[p[1]][2]} · ${ERAS[p[1]][3]}</div><h2 id="mt">${p[0]}</h2></div></div>
+ <div class="mc"><h4>Su historia</h4><p>${p[3]}</p>
+ <h4>Por qué se le recuerda</h4><p class="why" style="border-color:${c}">${p[4]}</p>
+ <h4>Versículos más conocidos</h4><ul class="vl">${p[5].map(v=>`<li><b style="color:${c}">${v[0]}</b><span>${v[1]}</span></li>`).join('')}</ul>
+ ${p[6]?`<h4>Libro asociado</h4><p>${p[6]}</p>`:''}</div>`;
+ const k=LIST.indexOf(i);document.getElementById("mprev").disabled=k<=0;document.getElementById("mnext").disabled=k<0||k>=LIST.length-1;
+ if(md.hidden){lastFocus=document.activeElement;md.hidden=false;document.body.style.overflow="hidden"}
+ md.querySelector(".mbox").scrollTop=0;document.getElementById("mclose").focus();
+}
+function closeP(){md.hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+document.getElementById("pgrid").onclick=e=>{const b=e.target.closest(".pc");if(b)openP(+b.dataset.i)};
+document.getElementById("mclose").onclick=closeP;
+md.onclick=e=>{if(e.target===md)closeP()};
+const step=d=>{const k=LIST.indexOf(cur)+d;if(k>=0&&k<LIST.length)openP(LIST[k])};
+document.getElementById("mprev").onclick=()=>step(-1);
+document.getElementById("mnext").onclick=()=>step(1);
+document.addEventListener("keydown",e=>{if(md.hidden)return;if(e.key==="Escape")closeP();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+window.openByName=n=>{const i=PJ.findIndex(p=>p[0]===n||p[0].startsWith(n+" "));if(i>=0){if(!LIST.includes(i)){q.value="";fe.value="-1";pj()}openP(i);return true}return false};
+
+
+/* Libros: [nombre, caps, grupo, autor, resumen, versículo] */
+const G=[["Pentateuco","#e2463b"],["Históricos","#f08a24"],["Poéticos","#f5d127"],["Profetas mayores","#58b94b"],["Profetas menores","#2bb3a0"],["Evangelios","#4a7bd6"],["Historia (NT)","#7c5cd6"],["Cartas de Pablo","#c45ad0"],["Cartas generales","#e0578a"],["Profecía (NT)","#ff6b4a"]];
+const B=[
+ ["Génesis",50,0,"Moisés","Orígenes: creación, caída, diluvio y patriarcas.","Gn 1:1"],["Éxodo",40,0,"Moisés","Liberación de Egipto, Ley y tabernáculo.","Éx 20:2-3"],["Levítico",27,0,"Moisés","Sacrificios, sacerdocio y santidad.","Lv 19:2"],["Números",36,0,"Moisés","Censos y 40 años en el desierto.","Nm 6:24-26"],["Deuteronomio",34,0,"Moisés","Segunda exposición de la Ley antes de entrar a Canaán.","Dt 6:4-5"],
+ ["Josué",24,1,"Josué (trad.)","Conquista y reparto de Canaán.","Jos 1:9"],["Jueces",21,1,"Samuel (trad.)","Ciclos de apostasía y liberación.","Jue 21:25"],["Rut",4,1,"Anónimo","Lealtad de una moabita en la línea de David.","Rt 1:16"],["1 Samuel",31,1,"Samuel y otros","Samuel, Saúl y el ascenso de David.","1 S 16:7"],["2 Samuel",24,1,"Anónimo","Reinado de David y pacto davídico.","2 S 7:16"],["1 Reyes",22,1,"Anónimo (trad. Jeremías)","Salomón, el templo y la división del reino.","1 R 18:21"],["2 Reyes",25,1,"Anónimo (trad. Jeremías)","Caída de Israel y de Judá.","2 R 17:7"],["1 Crónicas",29,1,"Esdras (trad.)","Genealogías y reinado de David.","1 Cr 29:11"],["2 Crónicas",36,1,"Esdras (trad.)","Reyes de Judá hasta el decreto de Ciro.","2 Cr 7:14"],["Esdras",10,1,"Esdras","Regreso y reconstrucción del templo.","Esd 7:10"],["Nehemías",13,1,"Nehemías","Reconstrucción de los muros.","Neh 8:10"],["Ester",10,1,"Anónimo","Dios preserva a su pueblo en Persia.","Est 4:14"],
+ ["Job",42,2,"Anónimo","El sufrimiento del justo y la soberanía de Dios.","Job 19:25"],["Salmos",150,2,"David y otros","Cantos y oraciones de Israel.","Sal 23:1"],["Proverbios",31,2,"Salomón y otros","Sabiduría práctica.","Pr 3:5-6"],["Eclesiastés",12,2,"El Predicador (trad. Salomón)","Vanidad de la vida sin Dios.","Ec 12:13"],["Cantares",8,2,"Salomón","Poema del amor conyugal.","Cnt 8:6-7"],
+ ["Isaías",66,3,"Isaías","Juicio, consuelo y el Siervo sufriente.","Is 53:5"],["Jeremías",52,3,"Jeremías","Llamado al arrepentimiento y nuevo pacto.","Jer 29:11"],["Lamentaciones",5,3,"Jeremías (trad.)","Lamento por Jerusalén destruida.","Lm 3:22-23"],["Ezequiel",48,3,"Ezequiel","Gloria de Dios, juicio y restauración.","Ez 36:26"],["Daniel",12,3,"Daniel","Fidelidad en Babilonia y visiones de reinos.","Dn 2:44"],
+ ["Oseas",14,4,"Oseas","El amor fiel de Dios ante un pueblo infiel.","Os 6:6"],["Joel",3,4,"Joel","El día de Jehová y el derramamiento del Espíritu.","Jl 2:28"],["Amós",9,4,"Amós","Justicia social y juicio.","Am 5:24"],["Abdías",1,4,"Abdías","Juicio sobre Edom.","Abd 15"],["Jonás",4,4,"Jonás (trad.)","Misericordia de Dios hacia Nínive.","Jon 4:11"],["Miqueas",7,4,"Miqueas","Juicio y el Mesías nacido en Belén.","Mi 5:2; 6:8"],["Nahúm",3,4,"Nahúm","Caída de Nínive.","Nah 1:7"],["Habacuc",3,4,"Habacuc","El justo por su fe vivirá.","Hab 2:4"],["Sofonías",3,4,"Sofonías","El día de Jehová y un remanente.","Sof 3:17"],["Hageo",2,4,"Hageo","Llamado a reconstruir el templo.","Hag 2:9"],["Zacarías",14,4,"Zacarías","Visiones y el Rey que viene humilde.","Zac 9:9"],["Malaquías",4,4,"Malaquías","Fidelidad en el culto y el mensajero venidero.","Mal 3:1"],
+ ["Mateo",28,5,"Mateo","Jesús, el Rey prometido.","Mt 28:19-20"],["Marcos",16,5,"Juan Marcos","Jesús, el Siervo en acción.","Mr 10:45"],["Lucas",24,5,"Lucas","Jesús, el Salvador de todos.","Lc 19:10"],["Juan",21,5,"Juan","Jesús, el Hijo de Dios, para que creáis.","Jn 3:16; 20:31"],
+ ["Hechos",28,6,"Lucas","Expansión de la iglesia desde Jerusalén.","Hch 1:8"],
+ ["Romanos",16,7,"Pablo","Justificación por la fe.","Ro 1:16-17"],["1 Corintios",16,7,"Pablo","Problemas de la iglesia; el amor y la resurrección.","1 Co 13:13"],["2 Corintios",13,7,"Pablo","Defensa del ministerio de Pablo.","2 Co 5:17"],["Gálatas",6,7,"Pablo","Libertad en Cristo frente a la Ley.","Gá 2:20"],["Efesios",6,7,"Pablo","La iglesia, cuerpo de Cristo.","Ef 2:8-9"],["Filipenses",4,7,"Pablo","Gozo en toda circunstancia.","Fil 4:13"],["Colosenses",4,7,"Pablo","Supremacía de Cristo.","Col 1:15-16"],["1 Tesalonicenses",5,7,"Pablo","Ánimo y la venida del Señor.","1 Ts 4:16-17"],["2 Tesalonicenses",3,7,"Pablo","Corrección sobre el día del Señor.","2 Ts 3:3"],["1 Timoteo",6,7,"Pablo","Orden y liderazgo en la iglesia.","1 Ti 4:12"],["2 Timoteo",4,7,"Pablo","Últimas palabras de Pablo.","2 Ti 3:16"],["Tito",3,7,"Pablo","Sana doctrina y buenas obras.","Tit 2:11"],["Filemón",1,7,"Pablo","Reconciliación con un esclavo fugitivo.","Flm 16"],
+ ["Hebreos",13,8,"Anónimo","Cristo, superior al antiguo pacto.","He 11:1"],["Santiago",5,8,"Jacobo","Fe que se demuestra con obras.","Stg 2:17"],["1 Pedro",5,8,"Pedro","Esperanza en el sufrimiento.","1 P 5:7"],["2 Pedro",3,8,"Pedro","Contra falsos maestros.","2 P 3:9"],["1 Juan",5,8,"Juan","Comunión, amor y seguridad.","1 Jn 4:8"],["2 Juan",1,8,"Juan","Andar en la verdad.","2 Jn 6"],["3 Juan",1,8,"Juan","Hospitalidad hacia los obreros.","3 Jn 4"],["Judas",1,8,"Judas","Contender por la fe.","Jud 3"],
+ ["Apocalipsis",22,9,"Juan","Victoria final de Cristo y cielo nuevo.","Ap 21:4"]
+];
+const at=B.slice(0,39),nt=B.slice(39),cs=a=>a.reduce((s,b)=>s+b[1],0);
+document.getElementById("bsum").innerHTML=[[B.length,"libros"],[at.length,"Antiguo Testamento"],[nt.length,"Nuevo Testamento"],[cs(B),"capítulos"]].map(x=>`<div><b>${x[0].toLocaleString("es")}</b>${x[1]}</div>`).join('');
+let bf=-1;
+const bt=document.getElementById("btabs");
+function tabs(){bt.innerHTML=[["Todos",-1],["AT",-2],["NT",-3],...G.map((g,i)=>[g[0],i])].map(t=>`<button data-v="${t[1]}" aria-pressed="${t[1]===bf}">${t[0]}</button>`).join('')}
+function books(){
+ const L=B.map((b,i)=>[...b,i]).filter(b=>bf===-1||(bf===-2&&b[6]<39)||(bf===-3&&b[6]>=39)||b[2]===bf);
+ document.getElementById("bgrid").innerHTML=L.map(b=>`<div class="bk" style="--c:${G[b[2]][1]}"><h3>${b[6]+1}. ${b[0]}<small>${b[1]} cap.</small></h3><div class="meta">${G[b[2]][0]} · ${b[3]}</div><p>${b[4]} <span class="meta">Clave: ${b[5]}</span></p><div class="cb"><i style="width:${b[1]/150*100}%"></i></div></div>`).join('');
+}
+bt.onclick=e=>{const b=e.target.closest("button");if(b){bf=+b.dataset.v;tabs();books()}};
+tabs();books();
+
+/* Récords */
+const RC=[
+ ["Persona más longeva","Matusalén, 969 años","Gn 5:27"],
+ ["No vieron la muerte","Enoc y Elías","Gn 5:24; 2 R 2:11"],
+ ["Rey más joven al empezar","Joás, con 7 años","2 R 11:21"],
+ ["Reinado más largo","Manasés, 55 años","2 R 21:1"],
+ ["Reinado más corto","Zimri, 7 días","1 R 16:15"],
+ ["Hombre más alto","Goliat, seis codos y un palmo (unos 2,9 m)","1 S 17:4"],
+ ["Madre de mayor edad","Sara, 90 años al tener a Isaac","Gn 17:17; 21:5"],
+ ["Más esposas","Salomón: 700 mujeres y 300 concubinas","1 R 11:3"],
+ ["Familia más numerosa descrita","Roboam: 28 hijos y 60 hijas","2 Cr 11:21"],
+ ["Vuelven a la vida","8 personas además de Jesús","1 R 17; 2 R 4; 2 R 13:21; Mr 5; Lc 7; Jn 11; Hch 9; Hch 20"],
+ ["Versículo más corto","«Jesús lloró»","Jn 11:35"],
+ ["Versículo más largo","El decreto de Mardoqueo","Est 8:9"],
+ ["Capítulo más largo","Salmo 119, 176 versículos","Sal 119"],
+ ["Capítulo más corto","Salmo 117, 2 versículos","Sal 117"],
+ ["Libros de un solo capítulo","Abdías, Filemón, 2 Juan, 3 Juan y Judas","5 libros"],
+ ["Libro más largo en capítulos","Salmos, 150","Sal 1–150"]
+];
+document.getElementById("rgrid").innerHTML=RC.map(r=>`<div class="rc"><div class="k">${r[0]}</div><b>${r[1]}</b><div class="r">${r[2]}</div></div>`).join('');
+
+/* Quiz */
+const QZ=[
+ ["¿Cuántos años vivió Matusalén?",["930","969","950","777"],1,"Génesis 5:27: 969 años."],
+ ["¿Quién murió el mismo año del diluvio?",["Lamec","Noé","Matusalén","Enoc"],2,"Nació en el año 687 y vivió 969: murió en el 1656, el año del diluvio."],
+ ["¿Cuántos años vivieron a la vez Adán y Lamec?",["Ninguno","12","56","130"],2,"Lamec nació en el año 874 y Adán murió en el 930."],
+ ["¿Qué edad tenía Noé cuando llegó el diluvio?",["500","600","950","120"],1,"Génesis 7:6."],
+ ["¿Quién vivió más que Abraham pese a nacer siglos antes (si Abram nace en el 1948)?",["Sem","Peleg","Nacor","Taré"],0,"Sem murió en el año 2158; Abraham, en el 2123."],
+ ["¿Cuántos años tenía Jacob cuando llegó a Egipto?",["91","110","130","147"],2,"Génesis 47:9."],
+ ["¿Qué rey empezó a reinar con 7 años?",["Josías","Joás","Uzías","Manasés"],1,"2 Reyes 11:21."],
+ ["¿Cuántos capítulos tiene la Biblia?",["1.189","929","1.050","1.260"],0,"929 en el Antiguo Testamento y 260 en el Nuevo."],
+ ["¿Cuál es el versículo más corto?",["Jn 3:16","Jn 11:35","Sal 117:1","1 Ts 5:17"],1,"«Jesús lloró»."],
+ ["¿Cuántos años vivió Moisés?",["110","120","123","175"],1,"Deuteronomio 34:7."]
+];
+let qi=0,qs=0,qa=false;const qz=document.getElementById("qz");
+function qRender(){
+ if(qi>=QZ.length){qz.innerHTML=`<div class="qn">Resultado</div><h3>${qs} de ${QZ.length} correctas</h3><p>${qs>=8?"Excelente: dominas la cronología.":qs>=5?"Buen resultado; repasa el gráfico para el resto.":"Revisa el gráfico y los récords e inténtalo de nuevo."}</p><div class="qb"><button id="qr">Repetir</button></div>`;document.getElementById("qr").onclick=()=>{qi=0;qs=0;qRender()};return}
+ const q=QZ[qi];qa=false;
+ qz.innerHTML=`<div class="qn">Pregunta ${qi+1} de ${QZ.length} · ${qs} correctas</div><h3>${q[0]}</h3><div class="qo">${q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="qf" id="qf" aria-live="polite"></div>`;
+}
+qz.onclick=e=>{const b=e.target.closest(".qo button");if(b&&!qa){qa=true;const q=QZ[qi],k=+b.dataset.k;qz.querySelectorAll(".qo button").forEach((x,j)=>{if(j===q[2])x.classList.add("ok");else if(j===k)x.classList.add("no")});if(k===q[2])qs++;document.getElementById("qf").innerHTML=`<b>${k===q[2]?"¡Correcto!":"No exactamente."}</b> ${q[3]}<div class="qb"><button id="qn">${qi<QZ.length-1?"Siguiente":"Ver resultado"}</button></div>`;document.getElementById("qn").onclick=()=>{qi++;qRender()}}};
+qRender();
+
+/* Edades: [nombre, edad, cálculo, referencia, grupo] */
+const AG=[
+ ["Adán",930,"","Gn 5:5",0],["Set",912,"","Gn 5:8",0],["Enós",905,"","Gn 5:11",0],["Cainán",910,"","Gn 5:14",0],["Mahalaleel",895,"","Gn 5:17",0],["Jared",962,"","Gn 5:20",0],["Enoc",365,"trasladado","Gn 5:23",0],["Matusalén",969,"","Gn 5:27",0],["Lamec",777,"","Gn 5:31",0],["Noé",950,"","Gn 9:29",0],
+ ["Sem",600,"100 + 500","Gn 11:10-11",1],["Arfaxad",438,"35 + 403","Gn 11:12-13",1],["Sala",433,"30 + 403","Gn 11:14-15",1],["Heber",464,"34 + 430","Gn 11:16-17",1],["Peleg",239,"30 + 209","Gn 11:18-19",1],["Reu",239,"32 + 207","Gn 11:20-21",1],["Serug",230,"30 + 200","Gn 11:22-23",1],["Nacor",148,"29 + 119","Gn 11:24-25",1],["Taré",205,"","Gn 11:32",1],
+ ["Isaac",180,"","Gn 35:28",2],["Abraham",175,"","Gn 25:7",2],["Jacob",147,"","Gn 47:28",2],["Ismael",137,"","Gn 25:17",2],["Leví",137,"","Éx 6:16",2],["Amram",137,"","Éx 6:20",2],["Coat",133,"","Éx 6:18",2],["Sara",127,"","Gn 23:1",2],["Aarón",123,"","Nm 33:39",2],["Moisés",120,"","Dt 34:7",2],["José",110,"","Gn 50:26",2],["Josué",110,"","Jos 24:29",2],
+ ["Joiada (sacerdote)",130,"","2 Cr 24:15",3],["Elí",98,"","1 S 4:15,18",3],["David",70,"30 + 40","2 S 5:4",3],["Uzías",68,"16 + 52","2 R 15:2",3],["Manasés",67,"12 + 55","2 R 21:1",3],["Josafat",60,"35 + 25","1 R 22:42",3],["Roboam",58,"41 + 17","1 R 14:21",3],["Ezequías",54,"25 + 29","2 R 18:2",3],["Joás",47,"7 + 40","2 R 12:1",3],["Josías",39,"8 + 31","2 R 22:1",3]
+];
+const AGG=["Antes del diluvio (Gn 5)","Después del diluvio (Gn 11)","Patriarcas y Éxodo","Sacerdotes y reyes"];
+document.getElementById("ages").innerHTML=AGG.map((g,k)=>`<div class="agh">${g}</div>`+AG.filter(a=>a[4]===k).map(a=>`<div class="ag"><span><b>${a[0]}</b> <small>${a[3]}</small></span><div class="bb" style="width:${a[1]/969*100}%;background:${G[[0,1,4,6][k]][1]}"></div><span><b>${a[1]}</b>${a[2]?` <small>(${a[2]})</small>`:''}</span></div>`).join('')).join('')+(()=>{const av=k=>Math.round(AG.filter(a=>a[4]===k&&a[0]!=="Enoc").reduce((s,a,_,r)=>s+a[1]/r.length,0));return`<div class="facts"><div class="fact"><b>${av(0)} años</b>edad media antes del diluvio (sin contar a Enoc)</div><div class="fact"><b>${av(1)} años</b>edad media de Sem a Taré</div><div class="fact"><b>${av(2)} años</b>edad media de los patriarcas y Moisés</div></div>`})()+'<p class="mut small">Job vivió 140 años después de su prueba (Job 42:16), pero el texto no da su edad total.</p>';
+draw();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
